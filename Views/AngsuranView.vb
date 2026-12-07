@@ -1,5 +1,6 @@
 Imports System.Drawing
 Imports System.Linq
+Imports System.Data
 Imports System.Windows.Forms
 Imports KoperasiSimpanPinjam.Models
 Imports KoperasiSimpanPinjam.Services
@@ -37,19 +38,10 @@ Namespace Views
             UITheme.ApplyModernGrid(dgvAngsuran)
         End Sub
 
-        Private Sub numBayar_ValueChanged(sender As Object, e As EventArgs)
-            UpdateTotalBayar
-        End Sub
-
         Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
             If _ready Then RefreshGrid()
         End Sub
 
-        Private Sub UpdateTotalBayar()
-            If Not _ready Then Return
-            Dim total = numNominalBayar.Text + numDenda.Text
-            lblTotalBayarVal.Text = UITheme.FormatRupiah(total)
-        End Sub
 
         ' Item combo berbentuk "PJ-2024-001 - Nama (Sisa: ...)". Nomor pinjaman dibaca dari bagian sebelum " - ".
         ' (Versi lama memotong di tanda "-" pertama sehingga hanya "PJ" yang terbaca dan data tidak pernah ketemu.)
@@ -82,11 +74,12 @@ Namespace Views
         Private Sub ResetDetail()
             numNominalBayar.Text = "0"
             numDenda.Text = "0"
+
             lblDetailPlafon.Text = "Total Pinjaman: Rp 0"
             lblDetailSisa.Text = "Sisa Piutang: Rp 0"
             lblDetailAngsuranBln.Text = "Angsuran / Bln: Rp 0"
             lblDetailAngsuranKe.Text = "Rencana Angsuran Ke: -"
-            numNominalBayar.Text = 0D
+
             UpdateTotalBayar()
         End Sub
 
@@ -140,38 +133,100 @@ Namespace Views
             UITheme.FitGridColumns(dgvAngsuran)
         End Sub
 
+
         Private Sub btnBayar_Click(sender As Object, e As EventArgs) Handles btnBayar.Click
+
             If cmbPinjaman.SelectedIndex < 0 Then
-                MessageBox.Show("Silakan pilih fasilitas pinjaman aktif yang ingin dibayar.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                MessageBox.Show("Silakan pilih fasilitas pinjaman aktif yang ingin dibayar.",
+                        "Peringatan",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning)
+                Return
+            End If
+
+            If cmbMetode.SelectedIndex < 0 Then
+                MessageBox.Show("Silakan pilih metode pembayaran.")
                 Return
             End If
 
             Dim ds = DataService.Instance
             Dim pinj = GetSelectedPinjaman()
+
             If pinj Is Nothing Then Return
 
-            Dim bayar = numNominalBayar.Text
-            Dim denda = numDenda.Text
-            Dim sisaBaru = Math.Max(0D, pinj.SisaPokok - bayar)
+            Dim bayar As Decimal = ParseNominal(numNominalBayar.Text)
+            Dim denda As Decimal = ParseNominal(numDenda.Text)
 
-            pinj.SisaPokok = sisaBaru
-            If sisaBaru <= 0 Then
-                pinj.Status = "Lunas"
+            If bayar <= 0D Then
+                MessageBox.Show("Nominal pembayaran harus lebih dari 0.")
+                Return
             End If
 
-            Dim riwayatCount = ds.DaftarAngsuran.Where(Function(a) a.NoPinjaman = pinj.NoPinjaman).Count()
-            Dim newId = If(ds.DaftarAngsuran.Any(), ds.DaftarAngsuran.Max(Function(x) x.Id) + 1, 1)
+            If bayar > pinj.SisaPokok Then
+                MessageBox.Show("Nominal pembayaran melebihi sisa piutang.")
+                Return
+            End If
+
+            Dim sisaBaru As Decimal =
+        Math.Max(0D, pinj.SisaPokok - bayar)
+
+            Dim riwayatCount =
+        ds.DaftarAngsuran.Where(
+            Function(a) a.NoPinjaman = pinj.NoPinjaman
+        ).Count()
+
+            Dim newId As Integer =
+        If(ds.DaftarAngsuran.Any(),
+           ds.DaftarAngsuran.Max(Function(x) x.Id) + 1,
+           1)
+
             Dim noKwt = ds.GetNextNoKuitansi()
-            Dim ang As New Angsuran(newId, noKwt, pinj.NoPinjaman, DateTime.Now, pinj.NoAnggota, pinj.NamaAnggota, riwayatCount + 1, bayar, denda, sisaBaru, cmbMetode.SelectedItem.ToString())
+
+            Dim ang As New Angsuran(
+        newId,
+        noKwt,
+        pinj.NoPinjaman,
+        DateTime.Now,
+        pinj.NoAnggota,
+        pinj.NamaAnggota,
+        riwayatCount + 1,
+        bayar,
+        denda,
+        sisaBaru,
+        cmbMetode.SelectedItem.ToString()
+    )
+
+            pinj.SisaPokok = sisaBaru
+
+            If sisaBaru <= 0D Then
+                pinj.Status = "Lunas"
+            End If
 
             ds.DaftarAngsuran.Add(ang)
 
             RefreshGrid()
             LoadPinjamanCombo()
 
-            Dim statusMsg = If(sisaBaru <= 0, "PINJAMAN TELAH LUNAS SEPENUHNYA! 🎉", $"Sisa piutang pinjaman kini: {UITheme.FormatRupiah(sisaBaru)}")
-            MessageBox.Show($"Pembayaran angsuran ke-{ang.AngsuranKe} berhasil diproses!{Environment.NewLine}No Kuitansi: {noKwt}{Environment.NewLine}Total Bayar: {UITheme.FormatRupiah(ang.TotalBayar)}{Environment.NewLine}{Environment.NewLine}{statusMsg}", "Transaksi Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Dim statusMsg As String =
+        If(sisaBaru <= 0D,
+           "PINJAMAN TELAH LUNAS SEPENUHNYA!",
+           $"Sisa piutang pinjaman kini: {UITheme.FormatRupiah(sisaBaru)}")
+
+            MessageBox.Show(
+        $"Pembayaran angsuran ke-{ang.AngsuranKe} berhasil diproses!" &
+        Environment.NewLine &
+        $"No Kuitansi: {noKwt}" &
+        Environment.NewLine &
+        $"Total Bayar: {UITheme.FormatRupiah(ang.TotalBayar)}" &
+        Environment.NewLine & Environment.NewLine &
+        statusMsg,
+        "Transaksi Sukses",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Information
+    )
+
         End Sub
+
 
         Private Sub btnKuitansi_Click(sender As Object, e As EventArgs) Handles btnKuitansi.Click
             If dgvAngsuran.SelectedRows.Count = 0 Then

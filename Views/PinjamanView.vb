@@ -46,7 +46,7 @@ Namespace Views
             If Not _ready Then Return
 
 
-            Dim jml = numPlafon.text
+            Dim jml = numPlafon.Text
             Dim tenor = CInt(numTenor.Value)
             If tenor <= 0 Then Return
             Dim bungaPersen = numBunga.Value

@@ -151,8 +151,8 @@
             ' lblPinjaman
             ' 
             lblPinjaman.AutoSize = True
-            lblPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblPinjaman.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblPinjaman.ForeColor = Color.FromArgb(30, 41, 59)
             lblPinjaman.Location = New Point(0, 18)
             lblPinjaman.Margin = New Padding(0, 18, 0, 4)
             lblPinjaman.Name = "lblPinjaman"
@@ -165,7 +165,7 @@
             ' 
             cmbPinjaman.Dock = DockStyle.Fill
             cmbPinjaman.DropDownStyle = ComboBoxStyle.DropDownList
-            cmbPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+            cmbPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
             cmbPinjaman.FormattingEnabled = True
             cmbPinjaman.Location = New Point(0, 47)
             cmbPinjaman.Margin = New Padding(0)
@@ -175,7 +175,7 @@
             ' 
             ' pnlInfo
             ' 
-            pnlInfo.BackColor = Color.FromArgb(CByte(248), CByte(250), CByte(252))
+            pnlInfo.BackColor = Color.FromArgb(248, 250, 252)
             pnlInfo.BorderStyle = BorderStyle.FixedSingle
             pnlInfo.Controls.Add(lblDetailAngsuranKe)
             pnlInfo.Controls.Add(lblDetailAngsuranBln)
@@ -193,8 +193,8 @@
             ' lblDetailAngsuranKe
             ' 
             lblDetailAngsuranKe.Dock = DockStyle.Top
-            lblDetailAngsuranKe.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblDetailAngsuranKe.ForeColor = Color.FromArgb(CByte(16), CByte(185), CByte(129))
+            lblDetailAngsuranKe.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblDetailAngsuranKe.ForeColor = Color.FromArgb(16, 185, 129)
             lblDetailAngsuranKe.Location = New Point(15, 123)
             lblDetailAngsuranKe.Margin = New Padding(4, 0, 4, 0)
             lblDetailAngsuranKe.Name = "lblDetailAngsuranKe"
@@ -207,8 +207,8 @@
             ' lblDetailAngsuranBln
             ' 
             lblDetailAngsuranBln.Dock = DockStyle.Top
-            lblDetailAngsuranBln.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblDetailAngsuranBln.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblDetailAngsuranBln.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
+            lblDetailAngsuranBln.ForeColor = Color.FromArgb(30, 41, 59)
             lblDetailAngsuranBln.Location = New Point(15, 87)
             lblDetailAngsuranBln.Margin = New Padding(4, 0, 4, 0)
             lblDetailAngsuranBln.Name = "lblDetailAngsuranBln"
@@ -221,8 +221,8 @@
             ' lblDetailSisa
             ' 
             lblDetailSisa.Dock = DockStyle.Top
-            lblDetailSisa.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblDetailSisa.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
+            lblDetailSisa.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblDetailSisa.ForeColor = Color.FromArgb(183, 28, 28)
             lblDetailSisa.Location = New Point(15, 51)
             lblDetailSisa.Margin = New Padding(4, 0, 4, 0)
             lblDetailSisa.Name = "lblDetailSisa"
@@ -235,8 +235,8 @@
             ' lblDetailPlafon
             ' 
             lblDetailPlafon.Dock = DockStyle.Top
-            lblDetailPlafon.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblDetailPlafon.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblDetailPlafon.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
+            lblDetailPlafon.ForeColor = Color.FromArgb(30, 41, 59)
             lblDetailPlafon.Location = New Point(15, 15)
             lblDetailPlafon.Margin = New Padding(4, 0, 4, 0)
             lblDetailPlafon.Name = "lblDetailPlafon"
@@ -249,8 +249,8 @@
             ' lblNominal
             ' 
             lblNominal.AutoSize = True
-            lblNominal.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblNominal.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblNominal.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblNominal.ForeColor = Color.FromArgb(30, 41, 59)
             lblNominal.Location = New Point(0, 298)
             lblNominal.Margin = New Padding(0, 18, 0, 4)
             lblNominal.Name = "lblNominal"
@@ -262,8 +262,8 @@
             ' lblDenda
             ' 
             lblDenda.AutoSize = True
-            lblDenda.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblDenda.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblDenda.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblDenda.ForeColor = Color.FromArgb(30, 41, 59)
             lblDenda.Location = New Point(0, 385)
             lblDenda.Margin = New Padding(0, 18, 0, 4)
             lblDenda.Name = "lblDenda"
@@ -274,7 +274,7 @@
             ' 
             ' pnlTotal
             ' 
-            pnlTotal.BackColor = Color.FromArgb(CByte(255), CByte(235), CByte(238))
+            pnlTotal.BackColor = Color.FromArgb(255, 235, 238)
             pnlTotal.BorderStyle = BorderStyle.FixedSingle
             pnlTotal.Controls.Add(lblTotalBayarVal)
             pnlTotal.Controls.Add(lblTotalTitle)
@@ -290,8 +290,8 @@
             ' lblTotalBayarVal
             ' 
             lblTotalBayarVal.Dock = DockStyle.Fill
-            lblTotalBayarVal.Font = New Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblTotalBayarVal.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
+            lblTotalBayarVal.Font = New Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblTotalBayarVal.ForeColor = Color.FromArgb(183, 28, 28)
             lblTotalBayarVal.Location = New Point(15, 39)
             lblTotalBayarVal.Margin = New Padding(4, 0, 4, 0)
             lblTotalBayarVal.Name = "lblTotalBayarVal"
@@ -304,8 +304,8 @@
             ' lblTotalTitle
             ' 
             lblTotalTitle.Dock = DockStyle.Top
-            lblTotalTitle.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblTotalTitle.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
+            lblTotalTitle.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
+            lblTotalTitle.ForeColor = Color.FromArgb(100, 116, 139)
             lblTotalTitle.Location = New Point(15, 9)
             lblTotalTitle.Margin = New Padding(4, 0, 4, 0)
             lblTotalTitle.Name = "lblTotalTitle"
@@ -332,11 +332,11 @@
             ' 
             btnBayar.AutoSize = True
             btnBayar.AutoSizeMode = AutoSizeMode.GrowAndShrink
-            btnBayar.BackColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
+            btnBayar.BackColor = Color.FromArgb(183, 28, 28)
             btnBayar.Cursor = Cursors.Hand
             btnBayar.FlatAppearance.BorderSize = 0
             btnBayar.FlatStyle = FlatStyle.Flat
-            btnBayar.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+            btnBayar.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
             btnBayar.ForeColor = Color.White
             btnBayar.Location = New Point(0, 0)
             btnBayar.Margin = New Padding(0, 0, 15, 0)
@@ -354,10 +354,10 @@
             btnKuitansi.AutoSizeMode = AutoSizeMode.GrowAndShrink
             btnKuitansi.BackColor = Color.White
             btnKuitansi.Cursor = Cursors.Hand
-            btnKuitansi.FlatAppearance.BorderColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
+            btnKuitansi.FlatAppearance.BorderColor = Color.FromArgb(183, 28, 28)
             btnKuitansi.FlatStyle = FlatStyle.Flat
-            btnKuitansi.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            btnKuitansi.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
+            btnKuitansi.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            btnKuitansi.ForeColor = Color.FromArgb(183, 28, 28)
             btnKuitansi.Location = New Point(0, 57)
             btnKuitansi.Margin = New Padding(0, 0, 15, 0)
             btnKuitansi.MinimumSize = New Size(0, 57)
@@ -380,7 +380,7 @@
             ' 
             cmbMetode.Dock = DockStyle.Fill
             cmbMetode.DropDownStyle = ComboBoxStyle.DropDownList
-            cmbMetode.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+            cmbMetode.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
             cmbMetode.FormattingEnabled = True
             cmbMetode.Items.AddRange(New Object() {"Tunai (Kasir)", "Transfer Bank Mandiri", "Transfer Bank BCA", "Transfer Bank BRI", "Potong Saldo Sukarela"})
             cmbMetode.Location = New Point(0, 481)
@@ -392,8 +392,8 @@
             ' lblMetode
             ' 
             lblMetode.AutoSize = True
-            lblMetode.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblMetode.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblMetode.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblMetode.ForeColor = Color.FromArgb(30, 41, 59)
             lblMetode.Location = New Point(0, 452)
             lblMetode.Margin = New Padding(0, 18, 0, 4)
             lblMetode.Name = "lblMetode"
@@ -413,8 +413,8 @@
             ' lblFormTitle
             ' 
             lblFormTitle.Dock = DockStyle.Top
-            lblFormTitle.Font = New Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblFormTitle.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
+            lblFormTitle.Font = New Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblFormTitle.ForeColor = Color.FromArgb(183, 28, 28)
             lblFormTitle.Location = New Point(30, 30)
             lblFormTitle.Margin = New Padding(4, 0, 4, 0)
             lblFormTitle.Name = "lblFormTitle"
@@ -474,8 +474,8 @@
             ' 
             lblSearch.Anchor = AnchorStyles.Left
             lblSearch.AutoSize = True
-            lblSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblSearch.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
+            lblSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblSearch.ForeColor = Color.FromArgb(100, 116, 139)
             lblSearch.Location = New Point(0, 10)
             lblSearch.Margin = New Padding(0, 0, 9, 0)
             lblSearch.Name = "lblSearch"
@@ -487,7 +487,7 @@
             ' txtSearch
             ' 
             txtSearch.Anchor = AnchorStyles.Left
-            txtSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+            txtSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
             txtSearch.Location = New Point(175, 6)
             txtSearch.Margin = New Padding(0)
             txtSearch.Name = "txtSearch"
@@ -509,8 +509,8 @@
             ' lblSubtitle
             ' 
             lblSubtitle.Dock = DockStyle.Fill
-            lblSubtitle.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblSubtitle.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
+            lblSubtitle.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0)
+            lblSubtitle.ForeColor = Color.FromArgb(100, 116, 139)
             lblSubtitle.Location = New Point(0, 60)
             lblSubtitle.Margin = New Padding(4, 0, 4, 0)
             lblSubtitle.Name = "lblSubtitle"
@@ -522,8 +522,8 @@
             ' lblTitle
             ' 
             lblTitle.Dock = DockStyle.Top
-            lblTitle.Font = New Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblTitle.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
+            lblTitle.Font = New Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0)
+            lblTitle.ForeColor = Color.FromArgb(30, 41, 59)
             lblTitle.Location = New Point(0, 0)
             lblTitle.Margin = New Padding(4, 0, 4, 0)
             lblTitle.Name = "lblTitle"
@@ -537,7 +537,7 @@
             ' 
             AutoScaleDimensions = New SizeF(144F, 144F)
             AutoScaleMode = AutoScaleMode.Dpi
-            BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(250))
+            BackColor = Color.FromArgb(248, 249, 250)
             Controls.Add(tlpContent)
             Controls.Add(pnlHeader)
             Margin = New Padding(4)

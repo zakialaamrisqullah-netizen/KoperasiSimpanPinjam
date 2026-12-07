@@ -92,18 +92,17 @@
             ' tlpContent
             ' 
             tlpContent.ColumnCount = 2
-            tlpContent.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 540F))
+            tlpContent.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 450F))
             tlpContent.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
             tlpContent.Controls.Add(cardForm, 0, 0)
             tlpContent.Controls.Add(cardRight, 1, 0)
             tlpContent.Dock = DockStyle.Fill
-            tlpContent.Location = New Point(36, 269)
-            tlpContent.Margin = New Padding(4)
+            tlpContent.Location = New Point(30, 224)
             tlpContent.Name = "tlpContent"
-            tlpContent.Padding = New Padding(0, 22, 0, 0)
+            tlpContent.Padding = New Padding(0, 18, 0, 0)
             tlpContent.RowCount = 1
             tlpContent.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-            tlpContent.Size = New Size(1503, 742)
+            tlpContent.Size = New Size(1252, 618)
             tlpContent.TabIndex = 0
             ' 
             ' cardForm
@@ -113,11 +112,11 @@
             cardForm.Controls.Add(pnlScroll)
             cardForm.Controls.Add(lblFormTitle)
             cardForm.Dock = DockStyle.Fill
-            cardForm.Location = New Point(0, 22)
-            cardForm.Margin = New Padding(0, 0, 15, 0)
+            cardForm.Location = New Point(0, 18)
+            cardForm.Margin = New Padding(0, 0, 12, 0)
             cardForm.Name = "cardForm"
-            cardForm.Padding = New Padding(30)
-            cardForm.Size = New Size(525, 720)
+            cardForm.Padding = New Padding(25, 25, 25, 25)
+            cardForm.Size = New Size(438, 600)
             cardForm.TabIndex = 0
             ' 
             ' pnlScroll
@@ -125,10 +124,9 @@
             pnlScroll.AutoScroll = True
             pnlScroll.Controls.Add(tlpForm)
             pnlScroll.Dock = DockStyle.Fill
-            pnlScroll.Location = New Point(30, 75)
-            pnlScroll.Margin = New Padding(4)
+            pnlScroll.Location = New Point(25, 63)
             pnlScroll.Name = "pnlScroll"
-            pnlScroll.Size = New Size(463, 613)
+            pnlScroll.Size = New Size(386, 510)
             pnlScroll.TabIndex = 0
             ' 
             ' tlpForm
@@ -150,20 +148,19 @@
             tlpForm.Controls.Add(numPlafon, 0, 5)
             tlpForm.Dock = DockStyle.Top
             tlpForm.Location = New Point(0, 0)
-            tlpForm.Margin = New Padding(4)
             tlpForm.Name = "tlpForm"
             tlpForm.RowCount = 10
             tlpForm.RowStyles.Add(New RowStyle())
             tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 20F))
+            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 17F))
             tlpForm.RowStyles.Add(New RowStyle())
             tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 20F))
+            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 17F))
             tlpForm.RowStyles.Add(New RowStyle())
             tlpForm.RowStyles.Add(New RowStyle())
             tlpForm.RowStyles.Add(New RowStyle())
             tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.Size = New Size(463, 567)
+            tlpForm.Size = New Size(386, 475)
             tlpForm.TabIndex = 0
             ' 
             ' lblAnggota
@@ -172,10 +169,10 @@
             tlpForm.SetColumnSpan(lblAnggota, 2)
             lblAnggota.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblAnggota.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblAnggota.Location = New Point(0, 18)
-            lblAnggota.Margin = New Padding(0, 18, 0, 4)
+            lblAnggota.Location = New Point(0, 15)
+            lblAnggota.Margin = New Padding(0, 15, 0, 3)
             lblAnggota.Name = "lblAnggota"
-            lblAnggota.Size = New Size(239, 25)
+            lblAnggota.Size = New Size(208, 21)
             lblAnggota.TabIndex = 0
             lblAnggota.Text = "Pilih Anggota Peminjam *"
             lblAnggota.UseMnemonic = False
@@ -187,10 +184,10 @@
             cmbAnggota.DropDownStyle = ComboBoxStyle.DropDownList
             cmbAnggota.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
             cmbAnggota.FormattingEnabled = True
-            cmbAnggota.Location = New Point(0, 47)
+            cmbAnggota.Location = New Point(0, 39)
             cmbAnggota.Margin = New Padding(0)
             cmbAnggota.Name = "cmbAnggota"
-            cmbAnggota.Size = New Size(463, 33)
+            cmbAnggota.Size = New Size(386, 29)
             cmbAnggota.TabIndex = 1
             ' 
             ' lblPlafon
@@ -199,10 +196,10 @@
             tlpForm.SetColumnSpan(lblPlafon, 2)
             lblPlafon.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblPlafon.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblPlafon.Location = New Point(0, 118)
-            lblPlafon.Margin = New Padding(0, 18, 0, 4)
+            lblPlafon.Location = New Point(0, 100)
+            lblPlafon.Margin = New Padding(0, 15, 0, 3)
             lblPlafon.Name = "lblPlafon"
-            lblPlafon.Size = New Size(215, 25)
+            lblPlafon.Size = New Size(184, 21)
             lblPlafon.TabIndex = 2
             lblPlafon.Text = "Plafon Pinjaman (Rp) *"
             lblPlafon.UseMnemonic = False
@@ -212,10 +209,10 @@
             lblTenor.AutoSize = True
             lblTenor.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblTenor.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblTenor.Location = New Point(0, 185)
-            lblTenor.Margin = New Padding(0, 18, 0, 4)
+            lblTenor.Location = New Point(0, 156)
+            lblTenor.Margin = New Padding(0, 15, 0, 3)
             lblTenor.Name = "lblTenor"
-            lblTenor.Size = New Size(133, 25)
+            lblTenor.Size = New Size(113, 21)
             lblTenor.TabIndex = 4
             lblTenor.Text = "Tenor (Bulan)"
             lblTenor.UseMnemonic = False
@@ -225,10 +222,10 @@
             lblBunga.AutoSize = True
             lblBunga.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblBunga.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblBunga.Location = New Point(240, 185)
-            lblBunga.Margin = New Padding(9, 18, 0, 4)
+            lblBunga.Location = New Point(201, 156)
+            lblBunga.Margin = New Padding(8, 15, 0, 3)
             lblBunga.Name = "lblBunga"
-            lblBunga.Size = New Size(189, 25)
+            lblBunga.Size = New Size(161, 21)
             lblBunga.TabIndex = 5
             lblBunga.Text = "Bunga Flat / Bln (%)"
             lblBunga.UseMnemonic = False
@@ -237,12 +234,12 @@
             ' 
             numTenor.Dock = DockStyle.Fill
             numTenor.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            numTenor.Location = New Point(0, 214)
-            numTenor.Margin = New Padding(0, 0, 9, 0)
+            numTenor.Location = New Point(0, 180)
+            numTenor.Margin = New Padding(0, 0, 8, 0)
             numTenor.Maximum = New Decimal(New Integer() {60, 0, 0, 0})
             numTenor.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
             numTenor.Name = "numTenor"
-            numTenor.Size = New Size(222, 33)
+            numTenor.Size = New Size(185, 29)
             numTenor.TabIndex = 6
             numTenor.Value = New Decimal(New Integer() {12, 0, 0, 0})
             ' 
@@ -252,12 +249,12 @@
             numBunga.Dock = DockStyle.Fill
             numBunga.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
             numBunga.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-            numBunga.Location = New Point(240, 214)
-            numBunga.Margin = New Padding(9, 0, 0, 0)
+            numBunga.Location = New Point(201, 180)
+            numBunga.Margin = New Padding(8, 0, 0, 0)
             numBunga.Maximum = New Decimal(New Integer() {100, 0, 0, 65536})
             numBunga.Minimum = New Decimal(New Integer() {5, 0, 0, 65536})
             numBunga.Name = "numBunga"
-            numBunga.Size = New Size(223, 33)
+            numBunga.Size = New Size(185, 29)
             numBunga.TabIndex = 7
             numBunga.Value = New Decimal(New Integer() {10, 0, 0, 65536})
             ' 
@@ -268,12 +265,12 @@
             tlpForm.SetColumnSpan(pnlSimulasi, 2)
             pnlSimulasi.Controls.Add(tlpSim)
             pnlSimulasi.Dock = DockStyle.Fill
-            pnlSimulasi.Location = New Point(0, 271)
-            pnlSimulasi.Margin = New Padding(0, 24, 0, 0)
-            pnlSimulasi.MinimumSize = New Size(2, 209)
+            pnlSimulasi.Location = New Point(0, 229)
+            pnlSimulasi.Margin = New Padding(0, 20, 0, 0)
+            pnlSimulasi.MinimumSize = New Size(2, 174)
             pnlSimulasi.Name = "pnlSimulasi"
-            pnlSimulasi.Padding = New Padding(18)
-            pnlSimulasi.Size = New Size(463, 209)
+            pnlSimulasi.Padding = New Padding(15, 15, 15, 15)
+            pnlSimulasi.Size = New Size(386, 174)
             pnlSimulasi.TabIndex = 8
             ' 
             ' tlpSim
@@ -289,15 +286,14 @@
             tlpSim.Controls.Add(lblRow3, 0, 3)
             tlpSim.Controls.Add(lblCalcAngsuranBulan, 1, 3)
             tlpSim.Dock = DockStyle.Fill
-            tlpSim.Location = New Point(18, 18)
-            tlpSim.Margin = New Padding(4)
+            tlpSim.Location = New Point(15, 15)
             tlpSim.Name = "tlpSim"
             tlpSim.RowCount = 4
             tlpSim.RowStyles.Add(New RowStyle())
             tlpSim.RowStyles.Add(New RowStyle())
             tlpSim.RowStyles.Add(New RowStyle())
             tlpSim.RowStyles.Add(New RowStyle())
-            tlpSim.Size = New Size(425, 171)
+            tlpSim.Size = New Size(354, 142)
             tlpSim.TabIndex = 0
             ' 
             ' lblSimTitle
@@ -306,10 +302,10 @@
             tlpSim.SetColumnSpan(lblSimTitle, 2)
             lblSimTitle.Font = New Font("Segoe UI", 8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblSimTitle.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblSimTitle.Location = New Point(0, 4)
-            lblSimTitle.Margin = New Padding(0, 4, 0, 4)
+            lblSimTitle.Location = New Point(0, 3)
+            lblSimTitle.Margin = New Padding(0, 3, 0, 3)
             lblSimTitle.Name = "lblSimTitle"
-            lblSimTitle.Size = New Size(267, 21)
+            lblSimTitle.Size = New Size(234, 19)
             lblSimTitle.TabIndex = 0
             lblSimTitle.Text = "SIMULASI ANGSURAN PINJAMAN"
             lblSimTitle.UseMnemonic = False
@@ -319,10 +315,10 @@
             lblRow1.AutoSize = True
             lblRow1.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
             lblRow1.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblRow1.Location = New Point(0, 33)
-            lblRow1.Margin = New Padding(0, 4, 0, 4)
+            lblRow1.Location = New Point(0, 28)
+            lblRow1.Margin = New Padding(0, 3, 0, 3)
             lblRow1.Name = "lblRow1"
-            lblRow1.Size = New Size(104, 23)
+            lblRow1.Size = New Size(91, 20)
             lblRow1.TabIndex = 1
             lblRow1.Text = "Bunga Total:"
             lblRow1.UseMnemonic = False
@@ -332,10 +328,10 @@
             lblCalcBungaNominal.AutoSize = True
             lblCalcBungaNominal.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblCalcBungaNominal.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblCalcBungaNominal.Location = New Point(233, 33)
-            lblCalcBungaNominal.Margin = New Padding(0, 4, 0, 4)
+            lblCalcBungaNominal.Location = New Point(194, 28)
+            lblCalcBungaNominal.Margin = New Padding(0, 3, 0, 3)
             lblCalcBungaNominal.Name = "lblCalcBungaNominal"
-            lblCalcBungaNominal.Size = New Size(52, 25)
+            lblCalcBungaNominal.Size = New Size(43, 21)
             lblCalcBungaNominal.TabIndex = 2
             lblCalcBungaNominal.Text = "Rp 0"
             lblCalcBungaNominal.UseMnemonic = False
@@ -345,10 +341,10 @@
             lblRow2.AutoSize = True
             lblRow2.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
             lblRow2.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblRow2.Location = New Point(0, 66)
-            lblRow2.Margin = New Padding(0, 4, 0, 4)
+            lblRow2.Location = New Point(0, 55)
+            lblRow2.Margin = New Padding(0, 3, 0, 3)
             lblRow2.Name = "lblRow2"
-            lblRow2.Size = New Size(163, 23)
+            lblRow2.Size = New Size(143, 20)
             lblRow2.TabIndex = 3
             lblRow2.Text = "Total Pengembalian:"
             lblRow2.UseMnemonic = False
@@ -358,10 +354,10 @@
             lblCalcTotalKembali.AutoSize = True
             lblCalcTotalKembali.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblCalcTotalKembali.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblCalcTotalKembali.Location = New Point(233, 66)
-            lblCalcTotalKembali.Margin = New Padding(0, 4, 0, 4)
+            lblCalcTotalKembali.Location = New Point(194, 55)
+            lblCalcTotalKembali.Margin = New Padding(0, 3, 0, 3)
             lblCalcTotalKembali.Name = "lblCalcTotalKembali"
-            lblCalcTotalKembali.Size = New Size(52, 25)
+            lblCalcTotalKembali.Size = New Size(43, 21)
             lblCalcTotalKembali.TabIndex = 4
             lblCalcTotalKembali.Text = "Rp 0"
             lblCalcTotalKembali.UseMnemonic = False
@@ -371,10 +367,10 @@
             lblRow3.AutoSize = True
             lblRow3.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblRow3.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblRow3.Location = New Point(0, 99)
-            lblRow3.Margin = New Padding(0, 4, 0, 4)
+            lblRow3.Location = New Point(0, 82)
+            lblRow3.Margin = New Padding(0, 3, 0, 3)
             lblRow3.Name = "lblRow3"
-            lblRow3.Size = New Size(173, 25)
+            lblRow3.Size = New Size(146, 21)
             lblRow3.TabIndex = 5
             lblRow3.Text = "Angsuran / Bulan:"
             lblRow3.UseMnemonic = False
@@ -384,10 +380,10 @@
             lblCalcAngsuranBulan.AutoSize = True
             lblCalcAngsuranBulan.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblCalcAngsuranBulan.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblCalcAngsuranBulan.Location = New Point(233, 99)
-            lblCalcAngsuranBulan.Margin = New Padding(0, 4, 0, 4)
+            lblCalcAngsuranBulan.Location = New Point(194, 82)
+            lblCalcAngsuranBulan.Margin = New Padding(0, 3, 0, 3)
             lblCalcAngsuranBulan.Name = "lblCalcAngsuranBulan"
-            lblCalcAngsuranBulan.Size = New Size(66, 32)
+            lblCalcAngsuranBulan.Size = New Size(55, 28)
             lblCalcAngsuranBulan.TabIndex = 6
             lblCalcAngsuranBulan.Text = "Rp 0"
             lblCalcAngsuranBulan.UseMnemonic = False
@@ -403,12 +399,12 @@
             btnSubmitPinjaman.FlatStyle = FlatStyle.Flat
             btnSubmitPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             btnSubmitPinjaman.ForeColor = Color.White
-            btnSubmitPinjaman.Location = New Point(0, 504)
-            btnSubmitPinjaman.Margin = New Padding(0, 24, 0, 0)
-            btnSubmitPinjaman.MinimumSize = New Size(0, 63)
+            btnSubmitPinjaman.Location = New Point(0, 423)
+            btnSubmitPinjaman.Margin = New Padding(0, 20, 0, 0)
+            btnSubmitPinjaman.MinimumSize = New Size(0, 52)
             btnSubmitPinjaman.Name = "btnSubmitPinjaman"
-            btnSubmitPinjaman.Padding = New Padding(18, 9, 18, 9)
-            btnSubmitPinjaman.Size = New Size(463, 63)
+            btnSubmitPinjaman.Padding = New Padding(15, 8, 15, 8)
+            btnSubmitPinjaman.Size = New Size(386, 52)
             btnSubmitPinjaman.TabIndex = 9
             btnSubmitPinjaman.Text = "📝 Ajukan Pinjaman"
             btnSubmitPinjaman.UseVisualStyleBackColor = False
@@ -417,9 +413,10 @@
             ' 
             tlpForm.SetColumnSpan(numPlafon, 2)
             numPlafon.Dock = DockStyle.Fill
-            numPlafon.Location = New Point(3, 150)
+            numPlafon.Location = New Point(2, 126)
+            numPlafon.Margin = New Padding(2, 2, 2, 2)
             numPlafon.Name = "numPlafon"
-            numPlafon.Size = New Size(457, 31)
+            numPlafon.Size = New Size(382, 27)
             numPlafon.TabIndex = 3
             ' 
             ' lblFormTitle
@@ -427,10 +424,9 @@
             lblFormTitle.Dock = DockStyle.Top
             lblFormTitle.Font = New Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblFormTitle.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblFormTitle.Location = New Point(30, 30)
-            lblFormTitle.Margin = New Padding(4, 0, 4, 0)
+            lblFormTitle.Location = New Point(25, 25)
             lblFormTitle.Name = "lblFormTitle"
-            lblFormTitle.Size = New Size(463, 45)
+            lblFormTitle.Size = New Size(386, 38)
             lblFormTitle.TabIndex = 1
             lblFormTitle.Text = "Form Pengajuan Pinjaman"
             lblFormTitle.TextAlign = ContentAlignment.MiddleLeft
@@ -444,11 +440,11 @@
             cardRight.Controls.Add(flpGridActions)
             cardRight.Controls.Add(flpFilter)
             cardRight.Dock = DockStyle.Fill
-            cardRight.Location = New Point(555, 22)
-            cardRight.Margin = New Padding(15, 0, 0, 0)
+            cardRight.Location = New Point(462, 18)
+            cardRight.Margin = New Padding(12, 0, 0, 0)
             cardRight.Name = "cardRight"
-            cardRight.Padding = New Padding(24)
-            cardRight.Size = New Size(948, 720)
+            cardRight.Padding = New Padding(20, 20, 20, 20)
+            cardRight.Size = New Size(790, 600)
             cardRight.TabIndex = 1
             ' 
             ' dgvPinjaman
@@ -459,15 +455,14 @@
             dgvPinjaman.BorderStyle = BorderStyle.None
             dgvPinjaman.ColumnHeadersHeight = 34
             dgvPinjaman.Dock = DockStyle.Fill
-            dgvPinjaman.Location = New Point(24, 93)
-            dgvPinjaman.Margin = New Padding(4)
+            dgvPinjaman.Location = New Point(20, 78)
             dgvPinjaman.MultiSelect = False
             dgvPinjaman.Name = "dgvPinjaman"
             dgvPinjaman.ReadOnly = True
             dgvPinjaman.RowHeadersVisible = False
             dgvPinjaman.RowHeadersWidth = 62
             dgvPinjaman.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            dgvPinjaman.Size = New Size(898, 526)
+            dgvPinjaman.Size = New Size(748, 438)
             dgvPinjaman.TabIndex = 0
             ' 
             ' flpGridActions
@@ -475,11 +470,10 @@
             flpGridActions.Controls.Add(btnApprove)
             flpGridActions.Controls.Add(btnTolak)
             flpGridActions.Dock = DockStyle.Bottom
-            flpGridActions.Location = New Point(24, 619)
-            flpGridActions.Margin = New Padding(4)
+            flpGridActions.Location = New Point(20, 516)
             flpGridActions.Name = "flpGridActions"
-            flpGridActions.Padding = New Padding(0, 12, 0, 0)
-            flpGridActions.Size = New Size(898, 75)
+            flpGridActions.Padding = New Padding(0, 10, 0, 0)
+            flpGridActions.Size = New Size(748, 62)
             flpGridActions.TabIndex = 1
             flpGridActions.WrapContents = False
             ' 
@@ -493,12 +487,12 @@
             btnApprove.FlatStyle = FlatStyle.Flat
             btnApprove.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             btnApprove.ForeColor = Color.White
-            btnApprove.Location = New Point(0, 12)
-            btnApprove.Margin = New Padding(0, 0, 15, 0)
-            btnApprove.MinimumSize = New Size(0, 57)
+            btnApprove.Location = New Point(0, 10)
+            btnApprove.Margin = New Padding(0, 0, 12, 0)
+            btnApprove.MinimumSize = New Size(0, 48)
             btnApprove.Name = "btnApprove"
-            btnApprove.Padding = New Padding(18, 9, 18, 9)
-            btnApprove.Size = New Size(147, 57)
+            btnApprove.Padding = New Padding(15, 8, 15, 8)
+            btnApprove.Size = New Size(131, 48)
             btnApprove.TabIndex = 0
             btnApprove.Text = "✅ Setujui"
             btnApprove.UseVisualStyleBackColor = False
@@ -513,12 +507,12 @@
             btnTolak.FlatStyle = FlatStyle.Flat
             btnTolak.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             btnTolak.ForeColor = Color.White
-            btnTolak.Location = New Point(162, 12)
-            btnTolak.Margin = New Padding(0, 0, 15, 0)
-            btnTolak.MinimumSize = New Size(0, 57)
+            btnTolak.Location = New Point(143, 10)
+            btnTolak.Margin = New Padding(0, 0, 12, 0)
+            btnTolak.MinimumSize = New Size(0, 48)
             btnTolak.Name = "btnTolak"
-            btnTolak.Padding = New Padding(18, 9, 18, 9)
-            btnTolak.Size = New Size(248, 58)
+            btnTolak.Padding = New Padding(15, 8, 15, 8)
+            btnTolak.Size = New Size(210, 51)
             btnTolak.TabIndex = 1
             btnTolak.Text = "❌ Tolak Pengajuan"
             btnTolak.UseVisualStyleBackColor = False
@@ -530,11 +524,10 @@
             flpFilter.Controls.Add(lblSearch)
             flpFilter.Controls.Add(txtSearch)
             flpFilter.Dock = DockStyle.Top
-            flpFilter.Location = New Point(24, 24)
-            flpFilter.Margin = New Padding(4)
+            flpFilter.Location = New Point(20, 20)
             flpFilter.Name = "flpFilter"
-            flpFilter.Padding = New Padding(0, 6, 0, 6)
-            flpFilter.Size = New Size(898, 69)
+            flpFilter.Padding = New Padding(0, 5, 0, 5)
+            flpFilter.Size = New Size(748, 58)
             flpFilter.TabIndex = 2
             flpFilter.WrapContents = False
             ' 
@@ -544,10 +537,10 @@
             lblFilterStatus.AutoSize = True
             lblFilterStatus.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblFilterStatus.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblFilterStatus.Location = New Point(0, 10)
-            lblFilterStatus.Margin = New Padding(0, 0, 9, 0)
+            lblFilterStatus.Location = New Point(0, 9)
+            lblFilterStatus.Margin = New Padding(0, 0, 8, 0)
             lblFilterStatus.Name = "lblFilterStatus"
-            lblFilterStatus.Size = New Size(72, 25)
+            lblFilterStatus.Size = New Size(61, 21)
             lblFilterStatus.TabIndex = 0
             lblFilterStatus.Text = "Status:"
             lblFilterStatus.UseMnemonic = False
@@ -559,10 +552,10 @@
             cmbFilterStatus.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
             cmbFilterStatus.FormattingEnabled = True
             cmbFilterStatus.Items.AddRange(New Object() {"Semua", "Berjalan", "Menunggu Persetujuan", "Lunas", "Ditolak"})
-            cmbFilterStatus.Location = New Point(81, 6)
-            cmbFilterStatus.Margin = New Padding(0, 0, 24, 0)
+            cmbFilterStatus.Location = New Point(69, 5)
+            cmbFilterStatus.Margin = New Padding(0, 0, 20, 0)
             cmbFilterStatus.Name = "cmbFilterStatus"
-            cmbFilterStatus.Size = New Size(268, 33)
+            cmbFilterStatus.Size = New Size(224, 29)
             cmbFilterStatus.TabIndex = 1
             ' 
             ' lblSearch
@@ -571,10 +564,10 @@
             lblSearch.AutoSize = True
             lblSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblSearch.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblSearch.Location = New Point(373, 10)
-            lblSearch.Margin = New Padding(0, 0, 9, 0)
+            lblSearch.Location = New Point(313, 9)
+            lblSearch.Margin = New Padding(0, 0, 8, 0)
             lblSearch.Name = "lblSearch"
-            lblSearch.Size = New Size(79, 25)
+            lblSearch.Size = New Size(71, 21)
             lblSearch.TabIndex = 2
             lblSearch.Text = "🔍 Cari:"
             lblSearch.UseMnemonic = False
@@ -583,10 +576,10 @@
             ' 
             txtSearch.Anchor = AnchorStyles.Left
             txtSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            txtSearch.Location = New Point(461, 6)
+            txtSearch.Location = New Point(392, 5)
             txtSearch.Margin = New Padding(0)
             txtSearch.Name = "txtSearch"
-            txtSearch.Size = New Size(298, 33)
+            txtSearch.Size = New Size(249, 29)
             txtSearch.TabIndex = 3
             ' 
             ' pnlSummary
@@ -595,11 +588,10 @@
             pnlSummary.BorderStyle = BorderStyle.FixedSingle
             pnlSummary.Controls.Add(tlpSummary)
             pnlSummary.Dock = DockStyle.Top
-            pnlSummary.Location = New Point(36, 144)
-            pnlSummary.Margin = New Padding(4)
+            pnlSummary.Location = New Point(30, 120)
             pnlSummary.Name = "pnlSummary"
-            pnlSummary.Padding = New Padding(22, 15, 22, 15)
-            pnlSummary.Size = New Size(1503, 125)
+            pnlSummary.Padding = New Padding(18, 12, 18, 12)
+            pnlSummary.Size = New Size(1252, 104)
             pnlSummary.TabIndex = 1
             ' 
             ' tlpSummary
@@ -612,12 +604,11 @@
             tlpSummary.Controls.Add(pnlMetricPiutang, 1, 0)
             tlpSummary.Controls.Add(pnlMetricFasilitas, 2, 0)
             tlpSummary.Dock = DockStyle.Fill
-            tlpSummary.Location = New Point(22, 15)
-            tlpSummary.Margin = New Padding(4)
+            tlpSummary.Location = New Point(18, 12)
             tlpSummary.Name = "tlpSummary"
             tlpSummary.RowCount = 1
             tlpSummary.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-            tlpSummary.Size = New Size(1457, 93)
+            tlpSummary.Size = New Size(1214, 78)
             tlpSummary.TabIndex = 0
             ' 
             ' pnlMetricDisalurkan
@@ -625,10 +616,10 @@
             pnlMetricDisalurkan.Controls.Add(lblValDisalurkan)
             pnlMetricDisalurkan.Controls.Add(lblHdrDisalurkan)
             pnlMetricDisalurkan.Dock = DockStyle.Fill
-            pnlMetricDisalurkan.Location = New Point(8, 8)
-            pnlMetricDisalurkan.Margin = New Padding(8)
+            pnlMetricDisalurkan.Location = New Point(7, 7)
+            pnlMetricDisalurkan.Margin = New Padding(7, 7, 7, 7)
             pnlMetricDisalurkan.Name = "pnlMetricDisalurkan"
-            pnlMetricDisalurkan.Size = New Size(493, 77)
+            pnlMetricDisalurkan.Size = New Size(410, 64)
             pnlMetricDisalurkan.TabIndex = 0
             ' 
             ' lblValDisalurkan
@@ -636,10 +627,9 @@
             lblValDisalurkan.Dock = DockStyle.Fill
             lblValDisalurkan.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblValDisalurkan.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblValDisalurkan.Location = New Point(0, 30)
-            lblValDisalurkan.Margin = New Padding(4, 0, 4, 0)
+            lblValDisalurkan.Location = New Point(0, 25)
             lblValDisalurkan.Name = "lblValDisalurkan"
-            lblValDisalurkan.Size = New Size(493, 47)
+            lblValDisalurkan.Size = New Size(410, 39)
             lblValDisalurkan.TabIndex = 0
             lblValDisalurkan.Text = "Rp 0"
             lblValDisalurkan.UseMnemonic = False
@@ -650,9 +640,8 @@
             lblHdrDisalurkan.Font = New Font("Segoe UI", 7.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblHdrDisalurkan.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
             lblHdrDisalurkan.Location = New Point(0, 0)
-            lblHdrDisalurkan.Margin = New Padding(4, 0, 4, 0)
             lblHdrDisalurkan.Name = "lblHdrDisalurkan"
-            lblHdrDisalurkan.Size = New Size(493, 30)
+            lblHdrDisalurkan.Size = New Size(410, 25)
             lblHdrDisalurkan.TabIndex = 1
             lblHdrDisalurkan.Text = "TOTAL PLAFON DISALURKAN"
             lblHdrDisalurkan.TextAlign = ContentAlignment.BottomLeft
@@ -663,10 +652,10 @@
             pnlMetricPiutang.Controls.Add(lblValPiutang)
             pnlMetricPiutang.Controls.Add(lblHdrPiutang)
             pnlMetricPiutang.Dock = DockStyle.Fill
-            pnlMetricPiutang.Location = New Point(517, 8)
-            pnlMetricPiutang.Margin = New Padding(8)
+            pnlMetricPiutang.Location = New Point(431, 7)
+            pnlMetricPiutang.Margin = New Padding(7, 7, 7, 7)
             pnlMetricPiutang.Name = "pnlMetricPiutang"
-            pnlMetricPiutang.Size = New Size(493, 77)
+            pnlMetricPiutang.Size = New Size(410, 64)
             pnlMetricPiutang.TabIndex = 1
             ' 
             ' lblValPiutang
@@ -674,10 +663,9 @@
             lblValPiutang.Dock = DockStyle.Fill
             lblValPiutang.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblValPiutang.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblValPiutang.Location = New Point(0, 30)
-            lblValPiutang.Margin = New Padding(4, 0, 4, 0)
+            lblValPiutang.Location = New Point(0, 25)
             lblValPiutang.Name = "lblValPiutang"
-            lblValPiutang.Size = New Size(493, 47)
+            lblValPiutang.Size = New Size(410, 39)
             lblValPiutang.TabIndex = 0
             lblValPiutang.Text = "Rp 0"
             lblValPiutang.UseMnemonic = False
@@ -688,9 +676,8 @@
             lblHdrPiutang.Font = New Font("Segoe UI", 7.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblHdrPiutang.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
             lblHdrPiutang.Location = New Point(0, 0)
-            lblHdrPiutang.Margin = New Padding(4, 0, 4, 0)
             lblHdrPiutang.Name = "lblHdrPiutang"
-            lblHdrPiutang.Size = New Size(493, 30)
+            lblHdrPiutang.Size = New Size(410, 25)
             lblHdrPiutang.TabIndex = 1
             lblHdrPiutang.Text = "SISA PIUTANG BERJALAN"
             lblHdrPiutang.TextAlign = ContentAlignment.BottomLeft
@@ -701,10 +688,10 @@
             pnlMetricFasilitas.Controls.Add(lblValFasilitas)
             pnlMetricFasilitas.Controls.Add(lblHdrFasilitas)
             pnlMetricFasilitas.Dock = DockStyle.Fill
-            pnlMetricFasilitas.Location = New Point(1026, 8)
-            pnlMetricFasilitas.Margin = New Padding(8)
+            pnlMetricFasilitas.Location = New Point(855, 7)
+            pnlMetricFasilitas.Margin = New Padding(7, 7, 7, 7)
             pnlMetricFasilitas.Name = "pnlMetricFasilitas"
-            pnlMetricFasilitas.Size = New Size(423, 77)
+            pnlMetricFasilitas.Size = New Size(352, 64)
             pnlMetricFasilitas.TabIndex = 2
             ' 
             ' lblValFasilitas
@@ -712,10 +699,9 @@
             lblValFasilitas.Dock = DockStyle.Fill
             lblValFasilitas.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblValFasilitas.ForeColor = Color.FromArgb(CByte(245), CByte(158), CByte(11))
-            lblValFasilitas.Location = New Point(0, 30)
-            lblValFasilitas.Margin = New Padding(4, 0, 4, 0)
+            lblValFasilitas.Location = New Point(0, 25)
             lblValFasilitas.Name = "lblValFasilitas"
-            lblValFasilitas.Size = New Size(423, 47)
+            lblValFasilitas.Size = New Size(352, 39)
             lblValFasilitas.TabIndex = 0
             lblValFasilitas.Text = "0 Pinjaman"
             lblValFasilitas.UseMnemonic = False
@@ -726,9 +712,8 @@
             lblHdrFasilitas.Font = New Font("Segoe UI", 7.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblHdrFasilitas.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
             lblHdrFasilitas.Location = New Point(0, 0)
-            lblHdrFasilitas.Margin = New Padding(4, 0, 4, 0)
             lblHdrFasilitas.Name = "lblHdrFasilitas"
-            lblHdrFasilitas.Size = New Size(423, 30)
+            lblHdrFasilitas.Size = New Size(352, 25)
             lblHdrFasilitas.TabIndex = 1
             lblHdrFasilitas.Text = "STATUS PINJAMAN"
             lblHdrFasilitas.TextAlign = ContentAlignment.BottomLeft
@@ -740,10 +725,9 @@
             pnlHeader.Controls.Add(lblSubtitle)
             pnlHeader.Controls.Add(lblTitle)
             pnlHeader.Dock = DockStyle.Top
-            pnlHeader.Location = New Point(36, 36)
-            pnlHeader.Margin = New Padding(4)
+            pnlHeader.Location = New Point(30, 30)
             pnlHeader.Name = "pnlHeader"
-            pnlHeader.Size = New Size(1503, 108)
+            pnlHeader.Size = New Size(1252, 90)
             pnlHeader.TabIndex = 2
             ' 
             ' lblSubtitle
@@ -751,10 +735,9 @@
             lblSubtitle.Dock = DockStyle.Fill
             lblSubtitle.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
             lblSubtitle.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblSubtitle.Location = New Point(0, 60)
-            lblSubtitle.Margin = New Padding(4, 0, 4, 0)
+            lblSubtitle.Location = New Point(0, 50)
             lblSubtitle.Name = "lblSubtitle"
-            lblSubtitle.Size = New Size(1503, 48)
+            lblSubtitle.Size = New Size(1252, 40)
             lblSubtitle.TabIndex = 0
             lblSubtitle.Text = "Simulasi pinjaman flat, analisis kelayakan pembiayaan anggota, dan monitoring piutang."
             lblSubtitle.UseMnemonic = False
@@ -765,9 +748,8 @@
             lblTitle.Font = New Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
             lblTitle.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
             lblTitle.Location = New Point(0, 0)
-            lblTitle.Margin = New Padding(4, 0, 4, 0)
             lblTitle.Name = "lblTitle"
-            lblTitle.Size = New Size(1503, 60)
+            lblTitle.Size = New Size(1252, 50)
             lblTitle.TabIndex = 1
             lblTitle.Text = "Pengajuan & Manajemen Pinjaman"
             lblTitle.TextAlign = ContentAlignment.MiddleLeft
@@ -775,16 +757,15 @@
             ' 
             ' PinjamanView
             ' 
-            AutoScaleDimensions = New SizeF(144F, 144F)
+            AutoScaleDimensions = New SizeF(120F, 120F)
             AutoScaleMode = AutoScaleMode.Dpi
             BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(250))
             Controls.Add(tlpContent)
             Controls.Add(pnlSummary)
             Controls.Add(pnlHeader)
-            Margin = New Padding(4)
             Name = "PinjamanView"
-            Padding = New Padding(36)
-            Size = New Size(1575, 1047)
+            Padding = New Padding(30, 30, 30, 30)
+            Size = New Size(1312, 872)
             tlpContent.ResumeLayout(False)
             cardForm.ResumeLayout(False)
             pnlScroll.ResumeLayout(False)
