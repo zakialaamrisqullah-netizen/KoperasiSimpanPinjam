@@ -153,9 +153,33 @@ Public Class MainForm
     End Sub
 
     Private Sub ShowView(v As Control)
-        pnlMainContainer.Controls.Clear()
-        v.Dock = DockStyle.Fill
-        pnlMainContainer.Controls.Add(v)
+
+        ' Menghentikan sementara proses pengaturan layout
+        pnlMainContainer.SuspendLayout()
+
+        Try
+            ' Menambahkan halaman hanya jika belum terpasang
+            If v.Parent IsNot pnlMainContainer Then
+                v.Dock = DockStyle.Fill
+                pnlMainContainer.Controls.Add(v)
+            End If
+
+            ' Menyembunyikan halaman lainnya
+            For Each page As Control In pnlMainContainer.Controls
+                If page IsNot v Then
+                    page.Hide()
+                End If
+            Next
+
+            ' Menampilkan halaman yang dipilih
+            v.Show()
+            v.BringToFront()
+
+        Finally
+            ' Mengaktifkan kembali pengaturan layout
+            pnlMainContainer.ResumeLayout(True)
+        End Try
+
     End Sub
 
     Public Sub NavigateTo(viewName As String)
