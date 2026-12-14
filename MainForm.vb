@@ -70,7 +70,13 @@ Public Class MainForm
         lblUser.ForeColor = UITheme.TextPrimary
         btnLogout.ForeColor = UITheme.PrimaryRed
         btnLogout.FlatAppearance.BorderColor = UITheme.PrimaryRed
-        lblConnStatus.ForeColor = UITheme.Success
+        If DataService.Instance.IsDatabaseConnected Then
+            lblConnStatus.Text = "● Database: MySQL Terhubung"
+            lblConnStatus.ForeColor = UITheme.Success
+        Else
+            lblConnStatus.Text = "● Database: Offline (Demo)"
+            lblConnStatus.ForeColor = UITheme.Warning
+        End If
     End Sub
 
     Private Sub SetupViews()

@@ -1,4 +1,5 @@
 Imports System.Drawing
+Imports System.Globalization
 Imports System.Linq
 Imports System.Windows.Forms
 Imports KoperasiSimpanPinjam.Models
@@ -42,23 +43,55 @@ Namespace Views
             If _ready Then RefreshGrid()
         End Sub
 
+
+
         Private Sub CalculateSimulation()
-            If Not _ready Then Return
 
+            Dim jml As Decimal
+            Dim tenor As Integer = CInt(numTenor.Value)
+            Dim bungaPersen As Decimal = numBunga.Value
 
-            Dim jml = numPlafon.Text
-            Dim tenor = CInt(numTenor.Value)
-            If tenor <= 0 Then Return
-            Dim bungaPersen = numBunga.Value
+            ' Membaca nominal dari TextBox
+            If Not UITheme.TryParseNominal(numPlafon.Text, jml) Then
+                lblCalcBungaNominal.Text = "Rp0"
+                lblCalcTotalKembali.Text = "Rp0"
+                lblCalcAngsuranBulan.Text = "Rp0"
+                Return
+            End If
 
-            Dim totalBunga = jml * (bungaPersen / 100D) * tenor
-            Dim totalKembali = jml + totalBunga
-            Dim angsuranPerBulan = Math.Round(totalKembali / tenor, 0)
+            ' Validasi nilai pinjaman dan tenor
+            If jml <= 0D OrElse tenor <= 0 Then
+                lblCalcBungaNominal.Text = "Rp0"
+                lblCalcTotalKembali.Text = "Rp0"
+                lblCalcAngsuranBulan.Text = "Rp0"
+                Return
+            End If
 
-            lblCalcBungaNominal.Text = UITheme.FormatRupiah(totalBunga)
-            lblCalcTotalKembali.Text = UITheme.FormatRupiah(totalKembali)
-            lblCalcAngsuranBulan.Text = UITheme.FormatRupiah(angsuranPerBulan)
+            ' Menghitung total bunga
+            Dim totalBunga As Decimal =
+        jml * (bungaPersen / 100D) * tenor
+
+            ' Menghitung total pengembalian
+            Dim totalKembali As Decimal =
+        jml + totalBunga
+
+            ' Menghitung angsuran per bulan
+            Dim angsuranPerBulan As Decimal =
+        Math.Round(totalKembali / tenor)
+
+            ' Menampilkan hasil perhitungan
+            lblCalcBungaNominal.Text =
+        UITheme.FormatRupiah(totalBunga)
+
+            lblCalcTotalKembali.Text =
+        UITheme.FormatRupiah(totalKembali)
+
+            lblCalcAngsuranBulan.Text =
+        UITheme.FormatRupiah(angsuranPerBulan)
+
         End Sub
+
+
 
         Private Sub UpdateStats()
             Dim ds = DataService.Instance
@@ -120,6 +153,24 @@ Namespace Views
                 Return
             End If
 
+
+            Dim nominalPinjaman As Decimal
+
+            If Not UITheme.TryParseNominal(numPlafon.Text, nominalPinjaman) _
+            OrElse nominalPinjaman <= 0D Then
+
+                MessageBox.Show(
+            "Masukkan nominal pinjaman yang valid dan lebih besar dari 0.",
+            "Nominal Tidak Valid",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning
+            )
+
+                numPlafon.Focus()
+                Return
+            End If
+
+
             Dim ag = CType(cmbAnggota.SelectedItem, Anggota)
             Dim ds = DataService.Instance
 
@@ -132,7 +183,7 @@ Namespace Views
 
             Dim newId = If(ds.DaftarPinjaman.Any(), ds.DaftarPinjaman.Max(Function(x) x.Id) + 1, 1)
             Dim noPinj = ds.GetNextNoPinjaman()
-            Dim pinj As New Pinjaman(newId, noPinj, DateTime.Today, ag.NoAnggota, ag.Nama, numPlafon.Text, CInt(numTenor.Value), numBunga.Value, "Menunggu Persetujuan")
+            Dim pinj As New Pinjaman(newId, noPinj, DateTime.Today, ag.NoAnggota, ag.Nama, nominalPinjaman, CInt(numTenor.Value), numBunga.Value, "Menunggu Persetujuan")
 
             ds.DaftarPinjaman.Add(pinj)
             RefreshGrid()

@@ -93,7 +93,9 @@ Namespace Views
                 Return
             End If
 
-            Dim noAnggota = dgvAnggota.SelectedRows(0).Cells("No Anggota").Value.ToString()
+            Dim cellVal = dgvAnggota.SelectedRows(0).Cells("No Anggota").Value
+            If cellVal Is Nothing Then Return
+            Dim noAnggota = cellVal.ToString()
             Dim ag = DataService.Instance.DaftarAnggota.FirstOrDefault(Function(x) x.NoAnggota = noAnggota)
 
             If ag IsNot Nothing Then
@@ -116,14 +118,16 @@ Namespace Views
                 Return
             End If
 
-            Dim noAnggota = dgvAnggota.SelectedRows(0).Cells("No Anggota").Value.ToString()
+            Dim cellVal = dgvAnggota.SelectedRows(0).Cells("No Anggota").Value
+            If cellVal Is Nothing Then Return
+            Dim noAnggota = cellVal.ToString()
             Dim confirm = MessageBox.Show($"Apakah Anda yakin ingin menghapus anggota {noAnggota}?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
 
             If confirm = DialogResult.Yes Then
                 Dim ds = DataService.Instance
                 Dim ag = ds.DaftarAnggota.FirstOrDefault(Function(x) x.NoAnggota = noAnggota)
                 If ag IsNot Nothing Then
-                    ds.DaftarAnggota.Remove(ag)
+                    ds.DeleteAnggota(noAnggota)
                     LoadAnggotaData()
                     ResetForm()
                     MessageBox.Show("Data anggota berhasil dihapus.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -155,16 +159,17 @@ Namespace Views
                     ag.Alamat = txtAlamat.Text.Trim()
                     ag.TanggalBergabung = dtpTanggal.Value
                     ag.Status = cmbStatus.SelectedItem.ToString()
+                    ds.UpdateAnggota(ag)
                 End If
                 MessageBox.Show("Data anggota berhasil diperbarui!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Else
                 Dim newId = If(ds.DaftarAnggota.Any(), ds.DaftarAnggota.Max(Function(x) x.Id) + 1, 1)
                 Dim newAnggota As New Anggota(newId, txtNoAnggota.Text, txtNama.Text.Trim(), txtNIK.Text.Trim(), txtTelepon.Text.Trim(), txtAlamat.Text.Trim(), dtpTanggal.Value, cmbStatus.SelectedItem.ToString())
-                ds.DaftarAnggota.Add(newAnggota)
 
                 ' Otomatis setor simpanan pokok awal Rp 500.000 jika anggota baru
                 Dim idTrx = If(ds.DaftarSimpanan.Any(), ds.DaftarSimpanan.Max(Function(x) x.Id) + 1, 1)
-                ds.DaftarSimpanan.Add(New TransaksiSimpanan(idTrx, ds.GetNextNoSimpanan(), DateTime.Now, newAnggota.NoAnggota, newAnggota.Nama, "Pokok", "Setor", 500000D, "Setoran Awal Simpanan Pokok Anggota Baru"))
+                Dim trxPokok As New TransaksiSimpanan(idTrx, ds.GetNextNoSimpanan(), DateTime.Now, newAnggota.NoAnggota, newAnggota.Nama, "Pokok", "Setor", 500000D, "Setoran Awal Simpanan Pokok Anggota Baru")
+                ds.AddAnggota(newAnggota, trxPokok)
 
                 MessageBox.Show($"Anggota baru {newAnggota.Nama} berhasil didaftarkan!{Environment.NewLine}Simpanan Pokok awal Rp 500.000 telah tercatat otomatis.", "Pendaftaran Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information)
             End If

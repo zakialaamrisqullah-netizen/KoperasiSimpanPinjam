@@ -103,31 +103,68 @@ Namespace Views
             Dim ag = CType(cmbAnggota.SelectedItem, Anggota)
             Dim jenis = cmbJenisSimpanan.SelectedItem.ToString()
             Dim tipe = If(cmbTipeTransaksi.SelectedIndex = 0, "Setor", "Tarik")
-            Dim nominal = numJumlah.Text
 
 
-            ' Validasi jika penarikan simpanan pokok atau saldo tidak cukup
-            Dim ds = DataService.Instance
-            If tipe = "Tarik" Then
-                If jenis = "Pokok" Then
-                    MessageBox.Show("Simpanan Pokok tidak dapat ditarik selama masih menjadi anggota aktif!", "Penolakan Transaksi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                    Return
-                End If
+            ' Validasi nominal simpanan
+            Dim nominal As Decimal
 
-                Dim saldoTersedia = ds.GetSaldoSimpanan(ag.NoAnggota, jenis)
-                If nominal > saldoTersedia Then
-                    MessageBox.Show($"Saldo {jenis} anggota hanya sebesar {UITheme.FormatRupiah(saldoTersedia)}.{Environment.NewLine}Penarikan sebesar {UITheme.FormatRupiah(nominal)} melebihi saldo!", "Saldo Tidak Cukup", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                    Return
-                End If
+            If Not UITheme.TryParseNominal(numJumlah.Text, nominal) OrElse nominal <= 0D Then
+                MessageBox.Show("Masukkan nominal simpanan yang valid dan lebih besar dari 0.",
+                    "Nominal Tidak Valid",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning)
+                numJumlah.Focus()
+                Return
             End If
 
-            Dim newId = If(ds.DaftarSimpanan.Any(), ds.DaftarSimpanan.Max(Function(x) x.Id) + 1, 1)
+            ' Validasi penarikan
+            Dim ds = DataService.Instance
+
+            If tipe = "Tarik" Then
+
+                If jenis = "Pokok" Then
+                    MessageBox.Show("Simpanan Pokok tidak dapat ditarik selama masih menjadi anggota aktif!",
+                        "Penolakan Transaksi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning)
+                    Return
+                End If
+
+                Dim saldoTersedia As Decimal = ds.GetSaldoSimpanan(ag.NoAnggota, jenis)
+
+                If nominal > saldoTersedia Then
+                    MessageBox.Show("Saldo tidak mencukupi untuk penarikan.",
+                        "Saldo Tidak Cukup",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning)
+                    Return
+                End If
+
+            End If
+
+            ' Membuat transaksi
+            Dim newId = If(ds.DaftarSimpanan.Any(),
+               ds.DaftarSimpanan.Max(Function(x) x.Id) + 1, 1)
+
             Dim noTrx = ds.GetNextNoSimpanan()
-            Dim trx As New TransaksiSimpanan(newId, noTrx, DateTime.Now, ag.NoAnggota, ag.Nama, jenis, tipe, nominal, txtKeterangan.Text.Trim())
+
+            Dim trx As New TransaksiSimpanan(
+    newId,
+    noTrx,
+    DateTime.Now,
+    ag.NoAnggota,
+    ag.Nama,
+    jenis,
+    tipe,
+    nominal,
+    txtKeterangan.Text.Trim()
+)
 
             ds.DaftarSimpanan.Add(trx)
+
             RefreshGrid()
             UpdateSummaryCards()
+
 
             MessageBox.Show($"Transaksi {tipe} Simpanan {jenis} sebesar {UITheme.FormatRupiah(nominal)} untuk {ag.Nama} berhasil diproses!{Environment.NewLine}No Bukti: {noTrx}", "Transaksi Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End Sub

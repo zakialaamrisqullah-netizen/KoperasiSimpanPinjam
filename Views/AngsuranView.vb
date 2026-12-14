@@ -101,7 +101,7 @@ Namespace Views
             Dim riwayatCount = ds.DaftarAngsuran.Where(Function(a) a.NoPinjaman = pinj.NoPinjaman).Count()
             lblDetailAngsuranKe.Text = $"Rencana Angsuran Ke: {riwayatCount + 1} dari {pinj.TenorBulan}"
 
-            numNominalBayar.Text = Math.Min(pinj.AngsuranPerBulan, pinj.SisaPokok)
+            numNominalBayar.Text = Math.Min(pinj.AngsuranPerBulan, pinj.SisaPokok).ToString("0")
             UpdateTotalBayar()
         End Sub
 
@@ -202,7 +202,7 @@ Namespace Views
                 pinj.Status = "Lunas"
             End If
 
-            ds.DaftarAngsuran.Add(ang)
+            ds.AddAngsuran(ang, pinj)
 
             RefreshGrid()
             LoadPinjamanCombo()
