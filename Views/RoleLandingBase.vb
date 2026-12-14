@@ -36,6 +36,7 @@ Namespace Views
     ''' Kerangka halaman beranda (landing page) per peran. Dibangun lewat kode, tanpa Designer.
     ''' Tiap peran mewarisi kelas ini dan hanya mengisi LandingContent.
     ''' </summary>
+    <System.ComponentModel.DesignerCategory("Code")>
     Public MustInherit Class RoleLandingBase
         Inherits UserControl
 

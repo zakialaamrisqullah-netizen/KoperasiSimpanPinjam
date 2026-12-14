@@ -61,7 +61,6 @@
             pnlHeader = New Panel()
             lblSubtitle = New Label()
             lblTitle = New Label()
-            AnggotaView1 = New AnggotaView()
             tlpContent.SuspendLayout()
             cardForm.SuspendLayout()
             pnlScroll.SuspendLayout()
@@ -641,22 +640,11 @@
             lblTitle.TextAlign = ContentAlignment.MiddleLeft
             lblTitle.UseMnemonic = False
             ' 
-            ' AnggotaView1
-            ' 
-            AnggotaView1.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(250))
-            AnggotaView1.Location = New Point(0, 0)
-            AnggotaView1.Margin = New Padding(4, 4, 4, 4)
-            AnggotaView1.Name = "AnggotaView1"
-            AnggotaView1.Padding = New Padding(36, 36, 36, 36)
-            AnggotaView1.Size = New Size(2362, 1570)
-            AnggotaView1.TabIndex = 3
-            ' 
             ' SHUView
             ' 
             AutoScaleDimensions = New SizeF(144.0F, 144.0F)
             AutoScaleMode = AutoScaleMode.Dpi
             BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(250))
-            Controls.Add(AnggotaView1)
             Controls.Add(tlpContent)
             Controls.Add(pnlSummary)
             Controls.Add(pnlHeader)
@@ -727,7 +715,6 @@
         Friend WithEvents pnlHeader As System.Windows.Forms.Panel
         Friend WithEvents lblSubtitle As System.Windows.Forms.Label
         Friend WithEvents lblTitle As System.Windows.Forms.Label
-        Friend WithEvents AnggotaView1 As AnggotaView
 
     End Class
 End Namespace

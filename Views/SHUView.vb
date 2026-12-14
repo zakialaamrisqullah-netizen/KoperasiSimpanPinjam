@@ -92,9 +92,5 @@ Namespace Views
 
             MessageBox.Show(msg, "Berita Acara Pembagian SHU", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End Sub
-
-        Private Sub AnggotaView1_Load(sender As Object, e As EventArgs) Handles AnggotaView1.Load
-
-        End Sub
     End Class
 End Namespace

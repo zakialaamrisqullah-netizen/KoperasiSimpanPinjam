@@ -1,6 +1,7 @@
 ﻿Namespace Views
 
     ''' <summary>Beranda untuk peran Manajer Kredit & Verifikasi.</summary>
+    <System.ComponentModel.DesignerCategory("Code")>
     Public Class ManajerLandingView
         Inherits RoleLandingBase
 

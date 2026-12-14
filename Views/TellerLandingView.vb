@@ -1,6 +1,7 @@
 ﻿Namespace Views
 
     ''' <summary>Beranda untuk peran Teller / Kasir Simpan Pinjam.</summary>
+    <System.ComponentModel.DesignerCategory("Code")>
     Public Class TellerLandingView
         Inherits RoleLandingBase
 

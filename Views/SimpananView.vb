@@ -24,6 +24,17 @@ Namespace Views
             UpdateSummaryCards()
         End Sub
 
+        Private Function ParseNominal(txt As String) As Decimal
+            Dim bersih = New String(If(txt, "").Where(Function(c) Char.IsDigit(c)).ToArray())
+            Dim d As Decimal
+            If Decimal.TryParse(bersih, d) Then Return d
+            Return 0D
+        End Function
+
+        Private Sub Nominal_KeyPress(sender As Object, e As KeyPressEventArgs) Handles numJumlah.KeyPress
+            If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) Then e.Handled = True
+        End Sub
+
         Private Sub ApplyStyles()
             UITheme.ApplyPrimaryButton(btnSubmit)
 
@@ -40,8 +51,10 @@ Namespace Views
 
         Private Sub UpdateSummaryCards()
             Dim ds = DataService.Instance
-            Dim totalPokok = ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Pokok" AndAlso s.TipeTransaksi = "Setor").Sum(Function(s) s.Jumlah)
-            Dim totalWajib = ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Wajib" AndAlso s.TipeTransaksi = "Setor").Sum(Function(s) s.Jumlah)
+            Dim totalPokok = ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Pokok" AndAlso s.TipeTransaksi = "Setor").Sum(Function(s) s.Jumlah) -
+                             ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Pokok" AndAlso s.TipeTransaksi = "Tarik").Sum(Function(s) s.Jumlah)
+            Dim totalWajib = ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Wajib" AndAlso s.TipeTransaksi = "Setor").Sum(Function(s) s.Jumlah) -
+                             ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Wajib" AndAlso s.TipeTransaksi = "Tarik").Sum(Function(s) s.Jumlah)
             Dim totalSukarela = ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Sukarela" AndAlso s.TipeTransaksi = "Setor").Sum(Function(s) s.Jumlah) -
                                 ds.DaftarSimpanan.Where(Function(s) s.JenisSimpanan = "Sukarela" AndAlso s.TipeTransaksi = "Tarik").Sum(Function(s) s.Jumlah)
             Dim totalSemua = ds.GetTotalSimpananSemua()
@@ -100,10 +113,18 @@ Namespace Views
                 Return
             End If
 
+            If cmbJenisSimpanan.SelectedItem Is Nothing Then Return
+
             Dim ag = CType(cmbAnggota.SelectedItem, Anggota)
             Dim jenis = cmbJenisSimpanan.SelectedItem.ToString()
             Dim tipe = If(cmbTipeTransaksi.SelectedIndex = 0, "Setor", "Tarik")
-            Dim nominal = numJumlah.Text
+            Dim nominal As Decimal = ParseNominal(numJumlah.Text)
+
+            If nominal <= 0D Then
+                MessageBox.Show("Nominal transaksi harus lebih dari 0!", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                numJumlah.Focus()
+                Return
+            End If
 
 
             ' Validasi jika penarikan simpanan pokok atau saldo tidak cukup

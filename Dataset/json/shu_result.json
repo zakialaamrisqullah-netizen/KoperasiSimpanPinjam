@@ -1,0 +1,209 @@
+﻿[
+    {
+        "NoAnggota":  "ANG-001",
+        "NamaAnggota":  "Ahmad Fauzi",
+        "TotalSimpanan":  6700000,
+        "TotalPinjaman":  15000000,
+        "SHUJasaModal":  4978328,
+        "SHUJasaAnggota":  2400000,
+        "TotalSHU":  7378328
+    },
+    {
+        "NoAnggota":  "ANG-002",
+        "NamaAnggota":  "Siti Rahmawati",
+        "TotalSimpanan":  1700000,
+        "TotalPinjaman":  10000000,
+        "SHUJasaModal":  1263158,
+        "SHUJasaAnggota":  1600000,
+        "TotalSHU":  2863158
+    },
+    {
+        "NoAnggota":  "ANG-003",
+        "NamaAnggota":  "Budi Santoso",
+        "TotalSimpanan":  5200000,
+        "TotalPinjaman":  25000000,
+        "SHUJasaModal":  3863777,
+        "SHUJasaAnggota":  4000000,
+        "TotalSHU":  7863777
+    },
+    {
+        "NoAnggota":  "ANG-004",
+        "NamaAnggota":  "Dewi Lestari",
+        "TotalSimpanan":  3700000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  2749226,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  2749226
+    },
+    {
+        "NoAnggota":  "ANG-005",
+        "NamaAnggota":  "Eko Prasetyo",
+        "TotalSimpanan":  1700000,
+        "TotalPinjaman":  8000000,
+        "SHUJasaModal":  1263158,
+        "SHUJasaAnggota":  1280000,
+        "TotalSHU":  2543158
+    },
+    {
+        "NoAnggota":  "ANG-006",
+        "NamaAnggota":  "Ratna Sari",
+        "TotalSimpanan":  1700000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  1263158,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  1263158
+    },
+    {
+        "NoAnggota":  "ANG-007",
+        "NamaAnggota":  "Hendra Wijaya",
+        "TotalSimpanan":  3500000,
+        "TotalPinjaman":  18000000,
+        "SHUJasaModal":  2600619,
+        "SHUJasaAnggota":  2880000,
+        "TotalSHU":  5480619
+    },
+    {
+        "NoAnggota":  "ANG-008",
+        "NamaAnggota":  "Nurul Hidayah",
+        "TotalSimpanan":  2900000,
+        "TotalPinjaman":  6000000,
+        "SHUJasaModal":  2154799,
+        "SHUJasaAnggota":  960000,
+        "TotalSHU":  3114799
+    },
+    {
+        "NoAnggota":  "ANG-009",
+        "NamaAnggota":  "Rizky Pratama",
+        "TotalSimpanan":  4700000,
+        "TotalPinjaman":  20000000,
+        "SHUJasaModal":  3492260,
+        "SHUJasaAnggota":  3200000,
+        "TotalSHU":  6692260
+    },
+    {
+        "NoAnggota":  "ANG-010",
+        "NamaAnggota":  "Maya Kusuma",
+        "TotalSimpanan":  1300000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  965944,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  965944
+    },
+    {
+        "NoAnggota":  "ANG-011",
+        "NamaAnggota":  "Andi Kurniawan",
+        "TotalSimpanan":  4600000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  3417957,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  3417957
+    },
+    {
+        "NoAnggota":  "ANG-012",
+        "NamaAnggota":  "Putri Wulandari",
+        "TotalSimpanan":  2700000,
+        "TotalPinjaman":  12000000,
+        "SHUJasaModal":  2006192,
+        "SHUJasaAnggota":  1920000,
+        "TotalSHU":  3926192
+    },
+    {
+        "NoAnggota":  "ANG-013",
+        "NamaAnggota":  "Dian Permata",
+        "TotalSimpanan":  1500000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  1114551,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  1114551
+    },
+    {
+        "NoAnggota":  "ANG-014",
+        "NamaAnggota":  "Fajar Nugroho",
+        "TotalSimpanan":  3600000,
+        "TotalPinjaman":  15000000,
+        "SHUJasaModal":  2674923,
+        "SHUJasaAnggota":  2400000,
+        "TotalSHU":  5074923
+    },
+    {
+        "NoAnggota":  "ANG-016",
+        "NamaAnggota":  "Agus Setiawan",
+        "TotalSimpanan":  2500000,
+        "TotalPinjaman":  5000000,
+        "SHUJasaModal":  1857585,
+        "SHUJasaAnggota":  800000,
+        "TotalSHU":  2657585
+    },
+    {
+        "NoAnggota":  "ANG-017",
+        "NamaAnggota":  "Lestari Handayani",
+        "TotalSimpanan":  1100000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  817337,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  817337
+    },
+    {
+        "NoAnggota":  "ANG-018",
+        "NamaAnggota":  "Bayu Saputra",
+        "TotalSimpanan":  3200000,
+        "TotalPinjaman":  16000000,
+        "SHUJasaModal":  2377709,
+        "SHUJasaAnggota":  2560000,
+        "TotalSHU":  4937709
+    },
+    {
+        "NoAnggota":  "ANG-019",
+        "NamaAnggota":  "Kartika Dewi",
+        "TotalSimpanan":  1100000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  817337,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  817337
+    },
+    {
+        "NoAnggota":  "ANG-020",
+        "NamaAnggota":  "Yusuf Maulana",
+        "TotalSimpanan":  2600000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  1931889,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  1931889
+    },
+    {
+        "NoAnggota":  "ANG-022",
+        "NamaAnggota":  "Taufik Hidayat",
+        "TotalSimpanan":  3200000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  2377709,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  2377709
+    },
+    {
+        "NoAnggota":  "ANG-023",
+        "NamaAnggota":  "Nadia Safitri",
+        "TotalSimpanan":  1000000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  743034,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  743034
+    },
+    {
+        "NoAnggota":  "ANG-024",
+        "NamaAnggota":  "Dimas Anggara",
+        "TotalSimpanan":  1900000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  1411765,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  1411765
+    },
+    {
+        "NoAnggota":  "ANG-025",
+        "NamaAnggota":  "Fitriani Rahma",
+        "TotalSimpanan":  800000,
+        "TotalPinjaman":  0,
+        "SHUJasaModal":  594427,
+        "SHUJasaAnggota":  0,
+        "TotalSHU":  594427
+    }
+]

@@ -30,7 +30,18 @@ Namespace Views
             UITheme.ApplyModernGrid(dgvPinjaman)
         End Sub
 
-        Private Sub Simulation_ValueChanged(sender As Object, e As EventArgs) Handles numTenor.ValueChanged, numBunga.ValueChanged
+        Private Function ParseNominal(txt As String) As Decimal
+            Dim bersih = New String(If(txt, "").Where(Function(c) Char.IsDigit(c)).ToArray())
+            Dim d As Decimal
+            If Decimal.TryParse(bersih, d) Then Return d
+            Return 0D
+        End Function
+
+        Private Sub Nominal_KeyPress(sender As Object, e As KeyPressEventArgs) Handles numPlafon.KeyPress
+            If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) Then e.Handled = True
+        End Sub
+
+        Private Sub Simulation_ValueChanged(sender As Object, e As EventArgs) Handles numTenor.ValueChanged, numBunga.ValueChanged, numPlafon.TextChanged
             CalculateSimulation()
         End Sub
 
@@ -46,7 +57,7 @@ Namespace Views
             If Not _ready Then Return
 
 
-            Dim jml = numPlafon.Text
+            Dim jml As Decimal = ParseNominal(numPlafon.Text)
             Dim tenor = CInt(numTenor.Value)
             If tenor <= 0 Then Return
             Dim bungaPersen = numBunga.Value
@@ -130,15 +141,22 @@ Namespace Views
                 If tanya = DialogResult.No Then Return
             End If
 
+            Dim plafon As Decimal = ParseNominal(numPlafon.Text)
+            If plafon <= 0D Then
+                MessageBox.Show("Nominal plafon pinjaman harus lebih dari 0!", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                numPlafon.Focus()
+                Return
+            End If
+
             Dim newId = If(ds.DaftarPinjaman.Any(), ds.DaftarPinjaman.Max(Function(x) x.Id) + 1, 1)
             Dim noPinj = ds.GetNextNoPinjaman()
-            Dim pinj As New Pinjaman(newId, noPinj, DateTime.Today, ag.NoAnggota, ag.Nama, numPlafon.Text, CInt(numTenor.Value), numBunga.Value, "Menunggu Persetujuan")
+            Dim pinj As New Pinjaman(newId, noPinj, DateTime.Today, ag.NoAnggota, ag.Nama, plafon, CInt(numTenor.Value), numBunga.Value, "Menunggu Persetujuan")
 
             ds.DaftarPinjaman.Add(pinj)
             RefreshGrid()
             UpdateStats()
 
-            MessageBox.Show($"Pengajuan pinjaman {noPinj} untuk {ag.Nama} sebesar {UITheme.FormatRupiah(numPlafon.Text)} berhasil didaftarkan!{Environment.NewLine}Status: Menunggu Persetujuan Pengurus.", "Pengajuan Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            MessageBox.Show($"Pengajuan pinjaman {noPinj} untuk {ag.Nama} sebesar {UITheme.FormatRupiah(plafon)} berhasil didaftarkan!{Environment.NewLine}Status: Menunggu Persetujuan Pengurus.", "Pengajuan Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End Sub
 
         Private Sub btnApprove_Click(sender As Object, e As EventArgs) Handles btnApprove.Click

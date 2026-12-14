@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsKSP"
+    targetNamespace="http://tempuri.org/dsKSP.xsd"
+    xmlns:mstns="http://tempuri.org/dsKSP.xsd"
+    xmlns="http://tempuri.org/dsKSP.xsd"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+    attributeFormDefault="qualified"
+    elementFormDefault="qualified">
+  <xs:element name="dsKSP" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="LaporanSimpanan">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TANGGAL" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="NO_TRANSAKSI" type="xs:string" minOccurs="0" />
+              <xs:element name="NO_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="NAMA_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="JENIS_SIMPANAN" type="xs:string" minOccurs="0" />
+              <xs:element name="TIPE_TRANSAKSI" type="xs:string" minOccurs="0" />
+              <xs:element name="JUMLAH" type="xs:decimal" minOccurs="0" />
+              <xs:element name="KETERANGAN" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="LaporanPinjaman">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TANGGAL_PENGAJUAN" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="NO_PINJAMAN" type="xs:string" minOccurs="0" />
+              <xs:element name="NO_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="NAMA_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="JUMLAH_PINJAMAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TENOR_BULAN" type="xs:int" minOccurs="0" />
+              <xs:element name="BUNGA_PERSEN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOTAL_PINJAMAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ANGSURAN_PER_BULAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SISA_POKOK" type="xs:decimal" minOccurs="0" />
+              <xs:element name="STATUS" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="LaporanAngsuran">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TANGGAL_BAYAR" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="NO_KUITANSI" type="xs:string" minOccurs="0" />
+              <xs:element name="NO_PINJAMAN" type="xs:string" minOccurs="0" />
+              <xs:element name="NO_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="NAMA_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="ANGSURAN_KE" type="xs:int" minOccurs="0" />
+              <xs:element name="JUMLAH_BAYAR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DENDA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOTAL_BAYAR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SISA_PINJAMAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="METODE_BAYAR" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="LaporanSHU">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NO_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="NAMA_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="TOTAL_SIMPANAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOTAL_PINJAMAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SHU_JASA_MODAL" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SHU_JASA_ANGGOTA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOTAL_SHU" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="BuktiSimpanan">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NO_TRANSAKSI" type="xs:string" minOccurs="0" />
+              <xs:element name="TANGGAL" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="NO_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="NAMA_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="JENIS_SIMPANAN" type="xs:string" minOccurs="0" />
+              <xs:element name="TIPE_TRANSAKSI" type="xs:string" minOccurs="0" />
+              <xs:element name="JUMLAH" type="xs:decimal" minOccurs="0" />
+              <xs:element name="KETERANGAN" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="KuitansiAngsuran">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NO_KUITANSI" type="xs:string" minOccurs="0" />
+              <xs:element name="TANGGAL_BAYAR" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="NO_PINJAMAN" type="xs:string" minOccurs="0" />
+              <xs:element name="NO_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="NAMA_ANGGOTA" type="xs:string" minOccurs="0" />
+              <xs:element name="ANGSURAN_KE" type="xs:int" minOccurs="0" />
+              <xs:element name="JUMLAH_BAYAR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DENDA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOTAL_BAYAR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SISA_PINJAMAN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="METODE_BAYAR" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

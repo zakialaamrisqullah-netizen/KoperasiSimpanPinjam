@@ -1,0 +1,252 @@
+﻿[
+    {
+        "Id":  1,
+        "NoAnggota":  "ANG-001",
+        "Nama":  "Ahmad Fauzi",
+        "NIK":  "3201011203850001",
+        "NoTelepon":  "081234567890",
+        "Alamat":  "Jl. Merdeka No. 45, Jakarta",
+        "TanggalBergabung":  "2023-01-15",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  2,
+        "NoAnggota":  "ANG-002",
+        "Nama":  "Siti Rahmawati",
+        "NIK":  "3201015607900002",
+        "NoTelepon":  "081398765432",
+        "Alamat":  "Jl. Pahlawan No. 12, Bandung",
+        "TanggalBergabung":  "2023-02-20",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  3,
+        "NoAnggota":  "ANG-003",
+        "Nama":  "Budi Santoso",
+        "NIK":  "3201021408820003",
+        "NoTelepon":  "082155566778",
+        "Alamat":  "Jl. Diponegoro No. 88, Semarang",
+        "TanggalBergabung":  "2023-04-10",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  4,
+        "NoAnggota":  "ANG-004",
+        "Nama":  "Dewi Lestari",
+        "NIK":  "3201036811920004",
+        "NoTelepon":  "085277889900",
+        "Alamat":  "Jl. Sudirman No. 23, Surabaya",
+        "TanggalBergabung":  "2023-06-05",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  5,
+        "NoAnggota":  "ANG-005",
+        "Nama":  "Eko Prasetyo",
+        "NIK":  "3201042502880005",
+        "NoTelepon":  "087811223344",
+        "Alamat":  "Jl. Gajah Mada No. 101, Yogyakarta",
+        "TanggalBergabung":  "2023-09-18",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  6,
+        "NoAnggota":  "ANG-006",
+        "Nama":  "Ratna Sari",
+        "NIK":  "3201054309910006",
+        "NoTelepon":  "089633445566",
+        "Alamat":  "Jl. Kenari No. 7, Solo",
+        "TanggalBergabung":  "2024-01-12",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  7,
+        "NoAnggota":  "ANG-007",
+        "Nama":  "Hendra Wijaya",
+        "NIK":  "3273011504860007",
+        "NoTelepon":  "081223344556",
+        "Alamat":  "Jl. Asia Afrika No. 19, Bandung",
+        "TanggalBergabung":  "2024-02-03",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  8,
+        "NoAnggota":  "ANG-008",
+        "Nama":  "Nurul Hidayah",
+        "NIK":  "3374026208930008",
+        "NoTelepon":  "081345678901",
+        "Alamat":  "Jl. Pemuda No. 64, Semarang",
+        "TanggalBergabung":  "2024-03-11",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  9,
+        "NoAnggota":  "ANG-009",
+        "Nama":  "Rizky Pratama",
+        "NIK":  "3171030905890009",
+        "NoTelepon":  "085678901234",
+        "Alamat":  "Jl. Tebet Raya No. 31, Jakarta",
+        "TanggalBergabung":  "2024-04-22",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  10,
+        "NoAnggota":  "ANG-010",
+        "Nama":  "Maya Kusuma",
+        "NIK":  "3578045112940010",
+        "NoTelepon":  "082233445566",
+        "Alamat":  "Jl. Basuki Rahmat No. 14, Surabaya",
+        "TanggalBergabung":  "2024-05-09",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  11,
+        "NoAnggota":  "ANG-011",
+        "Nama":  "Andi Kurniawan",
+        "NIK":  "3471051807840011",
+        "NoTelepon":  "087712345678",
+        "Alamat":  "Jl. Malioboro No. 52, Yogyakarta",
+        "TanggalBergabung":  "2024-06-14",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  12,
+        "NoAnggota":  "ANG-012",
+        "Nama":  "Putri Wulandari",
+        "NIK":  "3275066603950012",
+        "NoTelepon":  "081987654321",
+        "Alamat":  "Jl. Ahmad Yani No. 78, Bekasi",
+        "TanggalBergabung":  "2024-07-02",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  13,
+        "NoAnggota":  "ANG-013",
+        "Nama":  "Dian Permata",
+        "NIK":  "3671074410900013",
+        "NoTelepon":  "081567891234",
+        "Alamat":  "Jl. Veteran No. 9, Tangerang",
+        "TanggalBergabung":  "2024-08-19",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  14,
+        "NoAnggota":  "ANG-014",
+        "Nama":  "Fajar Nugroho",
+        "NIK":  "3372082101870014",
+        "NoTelepon":  "085321098765",
+        "Alamat":  "Jl. Slamet Riyadi No. 110, Solo",
+        "TanggalBergabung":  "2024-09-05",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  15,
+        "NoAnggota":  "ANG-015",
+        "Nama":  "Indah Puspita",
+        "NIK":  "3573095506920015",
+        "NoTelepon":  "082345678912",
+        "Alamat":  "Jl. Ijen No. 28, Malang",
+        "TanggalBergabung":  "2024-10-12",
+        "Status":  "Nonaktif"
+    },
+    {
+        "Id":  16,
+        "NoAnggota":  "ANG-016",
+        "Nama":  "Agus Setiawan",
+        "NIK":  "3276100309830016",
+        "NoTelepon":  "081765432109",
+        "Alamat":  "Jl. Margonda Raya No. 40, Depok",
+        "TanggalBergabung":  "2024-11-25",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  17,
+        "NoAnggota":  "ANG-017",
+        "Nama":  "Lestari Handayani",
+        "NIK":  "3271117004960017",
+        "NoTelepon":  "089512345670",
+        "Alamat":  "Jl. Pajajaran No. 16, Bogor",
+        "TanggalBergabung":  "2025-01-08",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  18,
+        "NoAnggota":  "ANG-018",
+        "Nama":  "Bayu Saputra",
+        "NIK":  "3174121211880018",
+        "NoTelepon":  "081289012345",
+        "Alamat":  "Jl. Kemang Selatan No. 5, Jakarta",
+        "TanggalBergabung":  "2025-02-14",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  19,
+        "NoAnggota":  "ANG-019",
+        "Nama":  "Kartika Dewi",
+        "NIK":  "3273134802910019",
+        "NoTelepon":  "085790123456",
+        "Alamat":  "Jl. Dago No. 73, Bandung",
+        "TanggalBergabung":  "2025-03-20",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  20,
+        "NoAnggota":  "ANG-020",
+        "Nama":  "Yusuf Maulana",
+        "NIK":  "3374142705850020",
+        "NoTelepon":  "082198765430",
+        "Alamat":  "Jl. Pandanaran No. 33, Semarang",
+        "TanggalBergabung":  "2025-04-17",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  21,
+        "NoAnggota":  "ANG-021",
+        "Nama":  "Sari Ningsih",
+        "NIK":  "3578156408930021",
+        "NoTelepon":  "081334455667",
+        "Alamat":  "Jl. Darmo No. 61, Surabaya",
+        "TanggalBergabung":  "2025-05-28",
+        "Status":  "Nonaktif"
+    },
+    {
+        "Id":  22,
+        "NoAnggota":  "ANG-022",
+        "Nama":  "Taufik Hidayat",
+        "NIK":  "3471161912860022",
+        "NoTelepon":  "087845671234",
+        "Alamat":  "Jl. Kaliurang No. 22, Yogyakarta",
+        "TanggalBergabung":  "2025-07-04",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  23,
+        "NoAnggota":  "ANG-023",
+        "Nama":  "Nadia Safitri",
+        "NIK":  "3275175201970023",
+        "NoTelepon":  "085211223344",
+        "Alamat":  "Jl. Kalimalang No. 18, Bekasi",
+        "TanggalBergabung":  "2025-08-16",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  24,
+        "NoAnggota":  "ANG-024",
+        "Nama":  "Dimas Anggara",
+        "NIK":  "3173180706900024",
+        "NoTelepon":  "081900112233",
+        "Alamat":  "Jl. Panjang No. 47, Jakarta",
+        "TanggalBergabung":  "2025-10-09",
+        "Status":  "Aktif"
+    },
+    {
+        "Id":  25,
+        "NoAnggota":  "ANG-025",
+        "Nama":  "Fitriani Rahma",
+        "NIK":  "3573196809940025",
+        "NoTelepon":  "089677889911",
+        "Alamat":  "Jl. Soekarno Hatta No. 82, Malang",
+        "TanggalBergabung":  "2026-01-19",
+        "Status":  "Aktif"
+    }
+]
