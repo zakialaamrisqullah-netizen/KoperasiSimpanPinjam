@@ -202,7 +202,7 @@ Namespace Views
                 pinj.Status = "Lunas"
             End If
 
-            ds.DaftarAngsuran.Add(ang)
+            ds.AddAngsuran(ang, pinj)
 
             RefreshGrid()
             LoadPinjamanCombo()

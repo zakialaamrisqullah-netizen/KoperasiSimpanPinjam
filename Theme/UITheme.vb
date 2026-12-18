@@ -42,6 +42,29 @@ Namespace Theme
             Return "Rp " & amount.ToString("N0", New System.Globalization.CultureInfo("id-ID"))
         End Function
 
+
+        ' Mengubah nilai TextBox menjadi Decimal.
+        ' Mendukung format angka Indonesia.
+        ' Contoh: 1500000, 1.500.000, dan 1.500.000,50.
+
+        Public Function TryParseNominal(teks As String, ByRef nominal As Decimal) As Boolean
+            nominal = 0D
+
+            If String.IsNullOrWhiteSpace(teks) Then Return False
+
+            Dim bersih As String = teks.Trim().
+        Replace("Rp", "", StringComparison.OrdinalIgnoreCase).
+        Replace(" ", "")
+
+            Return Decimal.TryParse(
+        bersih,
+        Globalization.NumberStyles.Number,
+        New System.Globalization.CultureInfo("id-ID"),
+        nominal
+    )
+        End Function
+
+
         ' Apply Primary Button Style (Red with White text)
         Public Sub ApplyPrimaryButton(btn As Button)
             btn.FlatStyle = FlatStyle.Flat

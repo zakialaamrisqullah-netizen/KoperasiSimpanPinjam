@@ -106,7 +106,7 @@
             cardForm.Location = New Point(0, 18)
             cardForm.Margin = New Padding(0, 0, 12, 0)
             cardForm.Name = "cardForm"
-            cardForm.Padding = New Padding(25, 25, 25, 25)
+            cardForm.Padding = New Padding(25)
             cardForm.Size = New Size(413, 600)
             cardForm.TabIndex = 0
             ' 
@@ -309,7 +309,7 @@
             tlpForm.SetColumnSpan(numJumlah, 2)
             numJumlah.Dock = DockStyle.Fill
             numJumlah.Location = New Point(2, 262)
-            numJumlah.Margin = New Padding(2, 2, 2, 2)
+            numJumlah.Margin = New Padding(2)
             numJumlah.Name = "numJumlah"
             numJumlah.Size = New Size(357, 27)
             numJumlah.TabIndex = 11
@@ -337,7 +337,7 @@
             cardRight.Location = New Point(437, 18)
             cardRight.Margin = New Padding(12, 0, 0, 0)
             cardRight.Name = "cardRight"
-            cardRight.Padding = New Padding(20, 20, 20, 20)
+            cardRight.Padding = New Padding(20)
             cardRight.Size = New Size(815, 600)
             cardRight.TabIndex = 1
             ' 
@@ -461,7 +461,7 @@
             pnlMetricPokok.Controls.Add(lblHdrPokok)
             pnlMetricPokok.Dock = DockStyle.Fill
             pnlMetricPokok.Location = New Point(7, 7)
-            pnlMetricPokok.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricPokok.Margin = New Padding(7)
             pnlMetricPokok.Name = "pnlMetricPokok"
             pnlMetricPokok.Size = New Size(289, 64)
             pnlMetricPokok.TabIndex = 0
@@ -497,7 +497,7 @@
             pnlMetricWajib.Controls.Add(lblHdrWajib)
             pnlMetricWajib.Dock = DockStyle.Fill
             pnlMetricWajib.Location = New Point(310, 7)
-            pnlMetricWajib.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricWajib.Margin = New Padding(7)
             pnlMetricWajib.Name = "pnlMetricWajib"
             pnlMetricWajib.Size = New Size(289, 64)
             pnlMetricWajib.TabIndex = 1
@@ -533,7 +533,7 @@
             pnlMetricSukarela.Controls.Add(lblHdrSukarela)
             pnlMetricSukarela.Dock = DockStyle.Fill
             pnlMetricSukarela.Location = New Point(613, 7)
-            pnlMetricSukarela.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricSukarela.Margin = New Padding(7)
             pnlMetricSukarela.Name = "pnlMetricSukarela"
             pnlMetricSukarela.Size = New Size(289, 64)
             pnlMetricSukarela.TabIndex = 2
@@ -569,7 +569,7 @@
             pnlMetricTotal.Controls.Add(lblHdrTotal)
             pnlMetricTotal.Dock = DockStyle.Fill
             pnlMetricTotal.Location = New Point(916, 7)
-            pnlMetricTotal.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricTotal.Margin = New Padding(7)
             pnlMetricTotal.Name = "pnlMetricTotal"
             pnlMetricTotal.Size = New Size(291, 64)
             pnlMetricTotal.TabIndex = 3
@@ -644,7 +644,7 @@
             Controls.Add(pnlSummary)
             Controls.Add(pnlHeader)
             Name = "SimpananView"
-            Padding = New Padding(30, 30, 30, 30)
+            Padding = New Padding(30)
             Size = New Size(1312, 872)
             tlpContent.ResumeLayout(False)
             cardForm.ResumeLayout(False)

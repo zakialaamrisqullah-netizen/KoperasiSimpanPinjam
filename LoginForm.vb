@@ -1,6 +1,7 @@
 ﻿Imports System.Drawing
 Imports System.Drawing.Drawing2D
 Imports System.Windows.Forms
+Imports KoperasiSimpanPinjam.Services
 Imports KoperasiSimpanPinjam.Theme
 
 ' Tampilan form ini ada di LoginForm.Designer.vb dan bisa diedit lewat tab [Design].
@@ -65,9 +66,11 @@ Public Class LoginForm
             Return
         End If
 
-        If u.ToLower() = "admin" AndAlso p = "admin123" Then
+        Dim dbRole As String = String.Empty
+        If DataService.Instance.ValidateLogin(u, p, dbRole) Then
+            Dim selectedRole = If(u.ToLower() = "admin" AndAlso cmbRole.SelectedItem IsNot Nothing, cmbRole.SelectedItem.ToString(), dbRole)
             Me.Hide()
-            Dim mainApp As New MainForm(u, cmbRole.SelectedItem.ToString())
+            Dim mainApp As New MainForm(u, selectedRole)
             AddHandler mainApp.FormClosed, AddressOf MainApp_FormClosed
             mainApp.Show()
         Else

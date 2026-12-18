@@ -115,7 +115,7 @@
             cardForm.Location = New Point(0, 18)
             cardForm.Margin = New Padding(0, 0, 12, 0)
             cardForm.Name = "cardForm"
-            cardForm.Padding = New Padding(25, 25, 25, 25)
+            cardForm.Padding = New Padding(25)
             cardForm.Size = New Size(438, 600)
             cardForm.TabIndex = 0
             ' 
@@ -269,7 +269,7 @@
             pnlSimulasi.Margin = New Padding(0, 20, 0, 0)
             pnlSimulasi.MinimumSize = New Size(2, 174)
             pnlSimulasi.Name = "pnlSimulasi"
-            pnlSimulasi.Padding = New Padding(15, 15, 15, 15)
+            pnlSimulasi.Padding = New Padding(15)
             pnlSimulasi.Size = New Size(386, 174)
             pnlSimulasi.TabIndex = 8
             ' 
@@ -414,7 +414,7 @@
             tlpForm.SetColumnSpan(numPlafon, 2)
             numPlafon.Dock = DockStyle.Fill
             numPlafon.Location = New Point(2, 126)
-            numPlafon.Margin = New Padding(2, 2, 2, 2)
+            numPlafon.Margin = New Padding(2)
             numPlafon.Name = "numPlafon"
             numPlafon.Size = New Size(382, 27)
             numPlafon.TabIndex = 3
@@ -443,7 +443,7 @@
             cardRight.Location = New Point(462, 18)
             cardRight.Margin = New Padding(12, 0, 0, 0)
             cardRight.Name = "cardRight"
-            cardRight.Padding = New Padding(20, 20, 20, 20)
+            cardRight.Padding = New Padding(20)
             cardRight.Size = New Size(790, 600)
             cardRight.TabIndex = 1
             ' 
@@ -617,7 +617,7 @@
             pnlMetricDisalurkan.Controls.Add(lblHdrDisalurkan)
             pnlMetricDisalurkan.Dock = DockStyle.Fill
             pnlMetricDisalurkan.Location = New Point(7, 7)
-            pnlMetricDisalurkan.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricDisalurkan.Margin = New Padding(7)
             pnlMetricDisalurkan.Name = "pnlMetricDisalurkan"
             pnlMetricDisalurkan.Size = New Size(410, 64)
             pnlMetricDisalurkan.TabIndex = 0
@@ -653,7 +653,7 @@
             pnlMetricPiutang.Controls.Add(lblHdrPiutang)
             pnlMetricPiutang.Dock = DockStyle.Fill
             pnlMetricPiutang.Location = New Point(431, 7)
-            pnlMetricPiutang.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricPiutang.Margin = New Padding(7)
             pnlMetricPiutang.Name = "pnlMetricPiutang"
             pnlMetricPiutang.Size = New Size(410, 64)
             pnlMetricPiutang.TabIndex = 1
@@ -689,7 +689,7 @@
             pnlMetricFasilitas.Controls.Add(lblHdrFasilitas)
             pnlMetricFasilitas.Dock = DockStyle.Fill
             pnlMetricFasilitas.Location = New Point(855, 7)
-            pnlMetricFasilitas.Margin = New Padding(7, 7, 7, 7)
+            pnlMetricFasilitas.Margin = New Padding(7)
             pnlMetricFasilitas.Name = "pnlMetricFasilitas"
             pnlMetricFasilitas.Size = New Size(352, 64)
             pnlMetricFasilitas.TabIndex = 2
@@ -764,7 +764,7 @@
             Controls.Add(pnlSummary)
             Controls.Add(pnlHeader)
             Name = "PinjamanView"
-            Padding = New Padding(30, 30, 30, 30)
+            Padding = New Padding(30)
             Size = New Size(1312, 872)
             tlpContent.ResumeLayout(False)
             cardForm.ResumeLayout(False)
