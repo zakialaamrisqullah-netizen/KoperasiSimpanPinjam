@@ -31,13 +31,6 @@ Namespace Views
             UITheme.ApplyModernGrid(dgvPinjaman)
         End Sub
 
-        Private Function ParseNominal(txt As String) As Decimal
-            Dim bersih = New String(If(txt, "").Where(Function(c) Char.IsDigit(c)).ToArray())
-            Dim d As Decimal
-            If Decimal.TryParse(bersih, d) Then Return d
-            Return 0D
-        End Function
-
         Private Sub Nominal_KeyPress(sender As Object, e As KeyPressEventArgs) Handles numPlafon.KeyPress
             If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) Then e.Handled = True
         End Sub
@@ -54,56 +47,29 @@ Namespace Views
             If _ready Then RefreshGrid()
         End Sub
 
-
-
         Private Sub CalculateSimulation()
+            If Not _ready Then Return
 
             Dim jml As Decimal
             Dim tenor As Integer = CInt(numTenor.Value)
             Dim bungaPersen As Decimal = numBunga.Value
 
-            ' Membaca nominal dari TextBox
-            If Not UITheme.TryParseNominal(numPlafon.Text, jml) Then
+            If Not UITheme.TryParseNominal(numPlafon.Text, jml) OrElse
+                jml <= 0D OrElse tenor <= 0 Then
                 lblCalcBungaNominal.Text = "Rp0"
                 lblCalcTotalKembali.Text = "Rp0"
                 lblCalcAngsuranBulan.Text = "Rp0"
                 Return
             End If
 
-            ' Validasi nilai pinjaman dan tenor
-            If jml <= 0D OrElse tenor <= 0 Then
-                lblCalcBungaNominal.Text = "Rp0"
-                lblCalcTotalKembali.Text = "Rp0"
-                lblCalcAngsuranBulan.Text = "Rp0"
-                Return
-            End If
+            Dim totalBunga As Decimal = jml * (bungaPersen / 100D) * tenor
+            Dim totalKembali As Decimal = jml + totalBunga
+            Dim angsuranPerBulan As Decimal = Math.Round(totalKembali / tenor, 0)
 
-            ' Menghitung total bunga
-            Dim totalBunga As Decimal =
-        jml * (bungaPersen / 100D) * tenor
-
-            ' Menghitung total pengembalian
-            Dim totalKembali As Decimal =
-        jml + totalBunga
-
-            ' Menghitung angsuran per bulan
-            Dim angsuranPerBulan As Decimal =
-        Math.Round(totalKembali / tenor)
-
-            Dim jml As Decimal = ParseNominal(numPlafon.Text)
-            Dim tenor = CInt(numTenor.Value)
-            If tenor <= 0 Then Return
-            Dim bungaPersen = numBunga.Value
-
-            lblCalcTotalKembali.Text =
-        UITheme.FormatRupiah(totalKembali)
-
-            lblCalcAngsuranBulan.Text =
-        UITheme.FormatRupiah(angsuranPerBulan)
-
+            lblCalcBungaNominal.Text = UITheme.FormatRupiah(totalBunga)
+            lblCalcTotalKembali.Text = UITheme.FormatRupiah(totalKembali)
+            lblCalcAngsuranBulan.Text = UITheme.FormatRupiah(angsuranPerBulan)
         End Sub
-
-
 
         Private Sub UpdateStats()
             Dim ds = DataService.Instance
@@ -193,22 +159,27 @@ Namespace Views
                 If tanya = DialogResult.No Then Return
             End If
 
-            Dim plafon As Decimal = ParseNominal(numPlafon.Text)
-            If plafon <= 0D Then
-                MessageBox.Show("Nominal plafon pinjaman harus lebih dari 0!", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                numPlafon.Focus()
-                Return
-            End If
+
 
             Dim newId = If(ds.DaftarPinjaman.Any(), ds.DaftarPinjaman.Max(Function(x) x.Id) + 1, 1)
             Dim noPinj = ds.GetNextNoPinjaman()
-            Dim pinj As New Pinjaman(newId, noPinj, DateTime.Today, ag.NoAnggota, ag.Nama, plafon, CInt(numTenor.Value), numBunga.Value, "Menunggu Persetujuan")
+            Dim pinj As New Pinjaman(
+    newId,
+    noPinj,
+    DateTime.Today,
+    ag.NoAnggota,
+    ag.Nama,
+    nominalPinjaman,
+    CInt(numTenor.Value),
+    numBunga.Value,
+    "Menunggu Persetujuan"
+)
 
             ds.DaftarPinjaman.Add(pinj)
             RefreshGrid()
             UpdateStats()
 
-            MessageBox.Show($"Pengajuan pinjaman {noPinj} untuk {ag.Nama} sebesar {UITheme.FormatRupiah(plafon)} berhasil didaftarkan!{Environment.NewLine}Status: Menunggu Persetujuan Pengurus.", "Pengajuan Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            MessageBox.Show($"Pengajuan pinjaman {noPinj} untuk {ag.Nama} sebesar {UITheme.FormatRupiah(nominalPinjaman)} berhasil didaftarkan!{Environment.NewLine}Status: Menunggu Persetujuan Pengurus.", "Pengajuan Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End Sub
 
         Private Sub btnApprove_Click(sender As Object, e As EventArgs) Handles btnApprove.Click

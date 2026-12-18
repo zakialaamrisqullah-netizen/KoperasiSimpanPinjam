@@ -118,14 +118,6 @@ Namespace Views
             Dim ag = CType(cmbAnggota.SelectedItem, Anggota)
             Dim jenis = cmbJenisSimpanan.SelectedItem.ToString()
             Dim tipe = If(cmbTipeTransaksi.SelectedIndex = 0, "Setor", "Tarik")
-            Dim nominal As Decimal = ParseNominal(numJumlah.Text)
-
-            If nominal <= 0D Then
-                MessageBox.Show("Nominal transaksi harus lebih dari 0!", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                numJumlah.Focus()
-                Return
-            End If
-
 
             ' Validasi nominal simpanan
             Dim nominal As Decimal

@@ -22,530 +22,606 @@
         'Do not modify it using the code editor.
         <System.Diagnostics.DebuggerStepThrough()>
         Private Sub InitializeComponent()
-            tlpContent = New TableLayoutPanel()
-            cardForm = New Panel()
-            pnlScroll = New Panel()
-            tlpForm = New TableLayoutPanel()
-            lblPinjaman = New Label()
-            cmbPinjaman = New ComboBox()
-            pnlInfo = New Panel()
-            lblDetailAngsuranKe = New Label()
-            lblDetailAngsuranBln = New Label()
-            lblDetailSisa = New Label()
-            lblDetailPlafon = New Label()
-            lblNominal = New Label()
-            lblDenda = New Label()
-            pnlTotal = New Panel()
-            lblTotalBayarVal = New Label()
-            lblTotalTitle = New Label()
-            flpFormButtons = New FlowLayoutPanel()
-            btnBayar = New Button()
-            btnKuitansi = New Button()
-            numNominalBayar = New TextBox()
-            cmbMetode = New ComboBox()
-            lblMetode = New Label()
-            numDenda = New TextBox()
-            lblFormTitle = New Label()
-            cardRight = New Panel()
-            dgvAngsuran = New DataGridView()
-            flpFilter = New FlowLayoutPanel()
-            lblSearch = New Label()
-            txtSearch = New TextBox()
-            pnlHeader = New Panel()
-            lblSubtitle = New Label()
-            lblTitle = New Label()
-            tlpContent.SuspendLayout()
-            cardForm.SuspendLayout()
-            pnlScroll.SuspendLayout()
-            tlpForm.SuspendLayout()
-            pnlInfo.SuspendLayout()
-            pnlTotal.SuspendLayout()
-            flpFormButtons.SuspendLayout()
-            cardRight.SuspendLayout()
-            CType(dgvAngsuran, ComponentModel.ISupportInitialize).BeginInit()
-            flpFilter.SuspendLayout()
-            pnlHeader.SuspendLayout()
-            SuspendLayout()
-            ' 
-            ' tlpContent
-            ' 
-            tlpContent.ColumnCount = 2
-            tlpContent.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 450F))
-            tlpContent.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
-            tlpContent.Controls.Add(cardForm, 0, 0)
-            tlpContent.Controls.Add(cardRight, 1, 0)
-            tlpContent.Dock = DockStyle.Fill
-            tlpContent.Location = New Point(30, 120)
-            tlpContent.Name = "tlpContent"
-            tlpContent.Padding = New Padding(0, 12, 0, 0)
-            tlpContent.RowCount = 1
-            tlpContent.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-            tlpContent.Size = New Size(1252, 722)
-            tlpContent.TabIndex = 0
-            ' 
-            ' cardForm
-            ' 
-            cardForm.BackColor = Color.White
-            cardForm.BorderStyle = BorderStyle.FixedSingle
-            cardForm.Controls.Add(pnlScroll)
-            cardForm.Controls.Add(lblFormTitle)
-            cardForm.Dock = DockStyle.Fill
-            cardForm.Location = New Point(0, 12)
-            cardForm.Margin = New Padding(0, 0, 12, 0)
-            cardForm.Name = "cardForm"
-            cardForm.Padding = New Padding(25)
-            cardForm.Size = New Size(438, 710)
-            cardForm.TabIndex = 0
-            ' 
-            ' pnlScroll
-            ' 
-            pnlScroll.AutoScroll = True
-            pnlScroll.Controls.Add(tlpForm)
-            pnlScroll.Dock = DockStyle.Fill
-            pnlScroll.Location = New Point(25, 63)
-            pnlScroll.Name = "pnlScroll"
-            pnlScroll.Size = New Size(386, 620)
-            pnlScroll.TabIndex = 0
-            ' 
-            ' tlpForm
-            ' 
-            tlpForm.AutoSize = True
-            tlpForm.AutoSizeMode = AutoSizeMode.GrowAndShrink
-            tlpForm.ColumnCount = 1
-            tlpForm.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
-            tlpForm.Controls.Add(lblPinjaman, 0, 0)
-            tlpForm.Controls.Add(cmbPinjaman, 0, 1)
-            tlpForm.Controls.Add(pnlInfo, 0, 2)
-            tlpForm.Controls.Add(lblNominal, 0, 3)
-            tlpForm.Controls.Add(lblDenda, 0, 7)
-            tlpForm.Controls.Add(pnlTotal, 0, 12)
-            tlpForm.Controls.Add(flpFormButtons, 0, 13)
-            tlpForm.Controls.Add(numNominalBayar, 0, 5)
-            tlpForm.Controls.Add(cmbMetode, 0, 11)
-            tlpForm.Controls.Add(lblMetode, 0, 10)
-            tlpForm.Controls.Add(numDenda, 0, 9)
-            tlpForm.Dock = DockStyle.Top
-            tlpForm.Location = New Point(0, 0)
-            tlpForm.Name = "tlpForm"
-            tlpForm.RowCount = 14
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 17F))
-            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 17F))
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 17F))
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.RowStyles.Add(New RowStyle())
-            tlpForm.Size = New Size(365, 652)
-            tlpForm.TabIndex = 0
-            ' 
-            ' lblPinjaman
-            ' 
-            lblPinjaman.AutoSize = True
-            lblPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblPinjaman.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblPinjaman.Location = New Point(0, 15)
-            lblPinjaman.Margin = New Padding(0, 15, 0, 3)
-            lblPinjaman.Name = "lblPinjaman"
-            lblPinjaman.Size = New Size(239, 21)
-            lblPinjaman.TabIndex = 0
-            lblPinjaman.Text = "Pilih Fasilitas Pinjaman Aktif *"
-            lblPinjaman.UseMnemonic = False
-            ' 
-            ' cmbPinjaman
-            ' 
-            cmbPinjaman.Dock = DockStyle.Fill
-            cmbPinjaman.DropDownStyle = ComboBoxStyle.DropDownList
-            cmbPinjaman.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            cmbPinjaman.FormattingEnabled = True
-            cmbPinjaman.Location = New Point(0, 39)
-            cmbPinjaman.Margin = New Padding(0)
-            cmbPinjaman.Name = "cmbPinjaman"
-            cmbPinjaman.Size = New Size(365, 29)
-            cmbPinjaman.TabIndex = 1
-            ' 
-            ' pnlInfo
-            ' 
-            pnlInfo.BackColor = Color.FromArgb(CByte(248), CByte(250), CByte(252))
-            pnlInfo.BorderStyle = BorderStyle.FixedSingle
-            pnlInfo.Controls.Add(lblDetailAngsuranKe)
-            pnlInfo.Controls.Add(lblDetailAngsuranBln)
-            pnlInfo.Controls.Add(lblDetailSisa)
-            pnlInfo.Controls.Add(lblDetailPlafon)
-            pnlInfo.Dock = DockStyle.Fill
-            pnlInfo.Location = New Point(0, 86)
-            pnlInfo.Margin = New Padding(0, 18, 0, 0)
-            pnlInfo.MinimumSize = New Size(2, 150)
-            pnlInfo.Name = "pnlInfo"
-            pnlInfo.Padding = New Padding(12)
-            pnlInfo.Size = New Size(365, 150)
-            pnlInfo.TabIndex = 2
-            ' 
-            ' lblDetailAngsuranKe
-            ' 
-            lblDetailAngsuranKe.Dock = DockStyle.Top
-            lblDetailAngsuranKe.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblDetailAngsuranKe.ForeColor = Color.FromArgb(CByte(16), CByte(185), CByte(129))
-            lblDetailAngsuranKe.Location = New Point(12, 102)
-            lblDetailAngsuranKe.Name = "lblDetailAngsuranKe"
-            lblDetailAngsuranKe.Size = New Size(339, 30)
-            lblDetailAngsuranKe.TabIndex = 0
-            lblDetailAngsuranKe.Text = "Rencana Angsuran Ke: -"
-            lblDetailAngsuranKe.TextAlign = ContentAlignment.MiddleLeft
-            lblDetailAngsuranKe.UseMnemonic = False
-            ' 
-            ' lblDetailAngsuranBln
-            ' 
-            lblDetailAngsuranBln.Dock = DockStyle.Top
-            lblDetailAngsuranBln.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblDetailAngsuranBln.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblDetailAngsuranBln.Location = New Point(12, 72)
-            lblDetailAngsuranBln.Name = "lblDetailAngsuranBln"
-            lblDetailAngsuranBln.Size = New Size(339, 30)
-            lblDetailAngsuranBln.TabIndex = 1
-            lblDetailAngsuranBln.Text = "Angsuran / Bln: Rp 0"
-            lblDetailAngsuranBln.TextAlign = ContentAlignment.MiddleLeft
-            lblDetailAngsuranBln.UseMnemonic = False
-            ' 
-            ' lblDetailSisa
-            ' 
-            lblDetailSisa.Dock = DockStyle.Top
-            lblDetailSisa.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblDetailSisa.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblDetailSisa.Location = New Point(12, 42)
-            lblDetailSisa.Name = "lblDetailSisa"
-            lblDetailSisa.Size = New Size(339, 30)
-            lblDetailSisa.TabIndex = 2
-            lblDetailSisa.Text = "Sisa Piutang: Rp 0"
-            lblDetailSisa.TextAlign = ContentAlignment.MiddleLeft
-            lblDetailSisa.UseMnemonic = False
-            ' 
-            ' lblDetailPlafon
-            ' 
-            lblDetailPlafon.Dock = DockStyle.Top
-            lblDetailPlafon.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblDetailPlafon.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblDetailPlafon.Location = New Point(12, 12)
-            lblDetailPlafon.Name = "lblDetailPlafon"
-            lblDetailPlafon.Size = New Size(339, 30)
-            lblDetailPlafon.TabIndex = 3
-            lblDetailPlafon.Text = "Total Pinjaman: Rp 0"
-            lblDetailPlafon.TextAlign = ContentAlignment.MiddleLeft
-            lblDetailPlafon.UseMnemonic = False
-            ' 
-            ' lblNominal
-            ' 
-            lblNominal.AutoSize = True
-            lblNominal.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblNominal.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblNominal.Location = New Point(0, 251)
-            lblNominal.Margin = New Padding(0, 15, 0, 3)
-            lblNominal.Name = "lblNominal"
-            lblNominal.Size = New Size(201, 21)
-            lblNominal.TabIndex = 3
-            lblNominal.Text = "Nominal Angsuran (Rp) *"
-            lblNominal.UseMnemonic = False
-            ' 
-            ' lblDenda
-            ' 
-            lblDenda.AutoSize = True
-            lblDenda.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblDenda.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblDenda.Location = New Point(0, 324)
-            lblDenda.Margin = New Padding(0, 15, 0, 3)
-            lblDenda.Name = "lblDenda"
-            lblDenda.Size = New Size(224, 21)
-            lblDenda.TabIndex = 5
-            lblDenda.Text = "Denda / Keterlambatan (Rp)"
-            lblDenda.UseMnemonic = False
-            ' 
-            ' pnlTotal
-            ' 
-            pnlTotal.BackColor = Color.FromArgb(CByte(255), CByte(235), CByte(238))
-            pnlTotal.BorderStyle = BorderStyle.FixedSingle
-            pnlTotal.Controls.Add(lblTotalBayarVal)
-            pnlTotal.Controls.Add(lblTotalTitle)
-            pnlTotal.Dock = DockStyle.Fill
-            pnlTotal.Location = New Point(0, 451)
-            pnlTotal.Margin = New Padding(0, 18, 0, 0)
-            pnlTotal.MinimumSize = New Size(2, 84)
-            pnlTotal.Name = "pnlTotal"
-            pnlTotal.Padding = New Padding(12, 8, 12, 5)
-            pnlTotal.Size = New Size(365, 84)
-            pnlTotal.TabIndex = 9
-            ' 
-            ' lblTotalBayarVal
-            ' 
-            lblTotalBayarVal.Dock = DockStyle.Fill
-            lblTotalBayarVal.Font = New Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblTotalBayarVal.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblTotalBayarVal.Location = New Point(12, 33)
-            lblTotalBayarVal.Name = "lblTotalBayarVal"
-            lblTotalBayarVal.Size = New Size(339, 44)
-            lblTotalBayarVal.TabIndex = 0
-            lblTotalBayarVal.Text = "Rp 0"
-            lblTotalBayarVal.TextAlign = ContentAlignment.MiddleLeft
-            lblTotalBayarVal.UseMnemonic = False
-            ' 
-            ' lblTotalTitle
-            ' 
-            lblTotalTitle.Dock = DockStyle.Top
-            lblTotalTitle.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblTotalTitle.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblTotalTitle.Location = New Point(12, 8)
-            lblTotalTitle.Name = "lblTotalTitle"
-            lblTotalTitle.Size = New Size(339, 25)
-            lblTotalTitle.TabIndex = 1
-            lblTotalTitle.Text = "TOTAL BAYAR:"
-            lblTotalTitle.TextAlign = ContentAlignment.BottomLeft
-            lblTotalTitle.UseMnemonic = False
-            ' 
-            ' flpFormButtons
-            ' 
-            flpFormButtons.AutoSize = True
-            flpFormButtons.AutoSizeMode = AutoSizeMode.GrowAndShrink
-            flpFormButtons.Controls.Add(btnBayar)
-            flpFormButtons.Controls.Add(btnKuitansi)
-            flpFormButtons.Dock = DockStyle.Fill
-            flpFormButtons.Location = New Point(0, 555)
-            flpFormButtons.Margin = New Padding(0, 20, 0, 0)
-            flpFormButtons.Name = "flpFormButtons"
-            flpFormButtons.Size = New Size(365, 97)
-            flpFormButtons.TabIndex = 10
-            ' 
-            ' btnBayar
-            ' 
-            btnBayar.AutoSize = True
-            btnBayar.AutoSizeMode = AutoSizeMode.GrowAndShrink
-            btnBayar.BackColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            btnBayar.Cursor = Cursors.Hand
-            btnBayar.FlatAppearance.BorderSize = 0
-            btnBayar.FlatStyle = FlatStyle.Flat
-            btnBayar.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            btnBayar.ForeColor = Color.White
-            btnBayar.Location = New Point(0, 0)
-            btnBayar.Margin = New Padding(0, 0, 12, 0)
-            btnBayar.MinimumSize = New Size(0, 48)
-            btnBayar.Name = "btnBayar"
-            btnBayar.Padding = New Padding(15, 8, 15, 8)
-            btnBayar.Size = New Size(226, 48)
-            btnBayar.TabIndex = 0
-            btnBayar.Text = "💳 Proses Pembayaran"
-            btnBayar.UseVisualStyleBackColor = False
-            ' 
-            ' btnKuitansi
-            ' 
-            btnKuitansi.AutoSize = True
-            btnKuitansi.AutoSizeMode = AutoSizeMode.GrowAndShrink
-            btnKuitansi.BackColor = Color.White
-            btnKuitansi.Cursor = Cursors.Hand
-            btnKuitansi.FlatAppearance.BorderColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            btnKuitansi.FlatStyle = FlatStyle.Flat
-            btnKuitansi.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            btnKuitansi.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            btnKuitansi.Location = New Point(0, 48)
-            btnKuitansi.Margin = New Padding(0, 0, 12, 0)
-            btnKuitansi.MinimumSize = New Size(0, 48)
-            btnKuitansi.Name = "btnKuitansi"
-            btnKuitansi.Padding = New Padding(15, 8, 15, 8)
-            btnKuitansi.Size = New Size(188, 49)
-            btnKuitansi.TabIndex = 1
-            btnKuitansi.Text = "🖨️ Cetak Kuitansi"
-            btnKuitansi.UseVisualStyleBackColor = False
-            ' 
-            ' numNominalBayar
-            ' 
-            numNominalBayar.Dock = DockStyle.Fill
-            numNominalBayar.Location = New Point(2, 277)
-            numNominalBayar.Margin = New Padding(2)
-            numNominalBayar.Name = "numNominalBayar"
-            numNominalBayar.Size = New Size(361, 27)
-            numNominalBayar.TabIndex = 11
-            ' 
-            ' cmbMetode
-            ' 
-            cmbMetode.Dock = DockStyle.Fill
-            cmbMetode.DropDownStyle = ComboBoxStyle.DropDownList
-            cmbMetode.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            cmbMetode.FormattingEnabled = True
-            cmbMetode.Items.AddRange(New Object() {"Tunai (Kasir)", "Transfer Bank Mandiri", "Transfer Bank BCA", "Transfer Bank BRI", "Potong Saldo Sukarela"})
-            cmbMetode.Location = New Point(0, 404)
-            cmbMetode.Margin = New Padding(0)
-            cmbMetode.Name = "cmbMetode"
-            cmbMetode.Size = New Size(365, 29)
-            cmbMetode.TabIndex = 8
-            ' 
-            ' lblMetode
-            ' 
-            lblMetode.AutoSize = True
-            lblMetode.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblMetode.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblMetode.Location = New Point(0, 380)
-            lblMetode.Margin = New Padding(0, 15, 0, 3)
-            lblMetode.Name = "lblMetode"
-            lblMetode.Size = New Size(169, 21)
-            lblMetode.TabIndex = 7
-            lblMetode.Text = "Metode Pembayaran"
-            lblMetode.UseMnemonic = False
-            ' 
-            ' numDenda
-            ' 
-            numDenda.Dock = DockStyle.Fill
-            numDenda.Location = New Point(2, 350)
-            numDenda.Margin = New Padding(2)
-            numDenda.Name = "numDenda"
-            numDenda.Size = New Size(361, 27)
-            numDenda.TabIndex = 12
-            ' 
-            ' lblFormTitle
-            ' 
-            lblFormTitle.Dock = DockStyle.Top
-            lblFormTitle.Font = New Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblFormTitle.ForeColor = Color.FromArgb(CByte(183), CByte(28), CByte(28))
-            lblFormTitle.Location = New Point(25, 25)
-            lblFormTitle.Name = "lblFormTitle"
-            lblFormTitle.Size = New Size(386, 38)
-            lblFormTitle.TabIndex = 1
-            lblFormTitle.Text = "Form Kasir Angsuran"
-            lblFormTitle.TextAlign = ContentAlignment.MiddleLeft
-            lblFormTitle.UseMnemonic = False
-            ' 
-            ' cardRight
-            ' 
-            cardRight.BackColor = Color.White
-            cardRight.BorderStyle = BorderStyle.FixedSingle
-            cardRight.Controls.Add(dgvAngsuran)
-            cardRight.Controls.Add(flpFilter)
-            cardRight.Dock = DockStyle.Fill
-            cardRight.Location = New Point(462, 12)
-            cardRight.Margin = New Padding(12, 0, 0, 0)
-            cardRight.Name = "cardRight"
-            cardRight.Padding = New Padding(20)
-            cardRight.Size = New Size(790, 710)
-            cardRight.TabIndex = 1
-            ' 
-            ' dgvAngsuran
-            ' 
-            dgvAngsuran.AllowUserToAddRows = False
-            dgvAngsuran.AllowUserToDeleteRows = False
-            dgvAngsuran.BackgroundColor = Color.White
-            dgvAngsuran.BorderStyle = BorderStyle.None
-            dgvAngsuran.ColumnHeadersHeight = 34
-            dgvAngsuran.Dock = DockStyle.Fill
-            dgvAngsuran.Location = New Point(20, 78)
-            dgvAngsuran.MultiSelect = False
-            dgvAngsuran.Name = "dgvAngsuran"
-            dgvAngsuran.ReadOnly = True
-            dgvAngsuran.RowHeadersVisible = False
-            dgvAngsuran.RowHeadersWidth = 62
-            dgvAngsuran.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            dgvAngsuran.Size = New Size(748, 610)
-            dgvAngsuran.TabIndex = 0
-            ' 
-            ' flpFilter
-            ' 
-            flpFilter.Controls.Add(lblSearch)
-            flpFilter.Controls.Add(txtSearch)
-            flpFilter.Dock = DockStyle.Top
-            flpFilter.Location = New Point(20, 20)
-            flpFilter.Name = "flpFilter"
-            flpFilter.Padding = New Padding(0, 5, 0, 5)
-            flpFilter.Size = New Size(748, 58)
-            flpFilter.TabIndex = 1
-            flpFilter.WrapContents = False
-            ' 
-            ' lblSearch
-            ' 
-            lblSearch.Anchor = AnchorStyles.Left
-            lblSearch.AutoSize = True
-            lblSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblSearch.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblSearch.Location = New Point(0, 9)
-            lblSearch.Margin = New Padding(0, 0, 8, 0)
-            lblSearch.Name = "lblSearch"
-            lblSearch.Size = New Size(145, 21)
-            lblSearch.TabIndex = 0
-            lblSearch.Text = "🔍 Cari Transaksi:"
-            lblSearch.UseMnemonic = False
-            ' 
-            ' txtSearch
-            ' 
-            txtSearch.Anchor = AnchorStyles.Left
-            txtSearch.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            txtSearch.Location = New Point(153, 5)
-            txtSearch.Margin = New Padding(0)
-            txtSearch.Name = "txtSearch"
-            txtSearch.Size = New Size(299, 29)
-            txtSearch.TabIndex = 1
-            ' 
-            ' pnlHeader
-            ' 
-            pnlHeader.BackColor = Color.Transparent
-            pnlHeader.Controls.Add(lblSubtitle)
-            pnlHeader.Controls.Add(lblTitle)
-            pnlHeader.Dock = DockStyle.Top
-            pnlHeader.Location = New Point(30, 30)
-            pnlHeader.Name = "pnlHeader"
-            pnlHeader.Size = New Size(1252, 90)
-            pnlHeader.TabIndex = 1
-            ' 
-            ' lblSubtitle
-            ' 
-            lblSubtitle.Dock = DockStyle.Fill
-            lblSubtitle.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-            lblSubtitle.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-            lblSubtitle.Location = New Point(0, 50)
-            lblSubtitle.Name = "lblSubtitle"
-            lblSubtitle.Size = New Size(1252, 40)
-            lblSubtitle.TabIndex = 0
-            lblSubtitle.Text = "Penerimaan cicilan angsuran rutin, pemotongan pokok bunga, dan penerbitan kuitansi lunas."
-            lblSubtitle.UseMnemonic = False
-            ' 
-            ' lblTitle
-            ' 
-            lblTitle.Dock = DockStyle.Top
-            lblTitle.Font = New Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-            lblTitle.ForeColor = Color.FromArgb(CByte(30), CByte(41), CByte(59))
-            lblTitle.Location = New Point(0, 0)
-            lblTitle.Name = "lblTitle"
-            lblTitle.Size = New Size(1252, 50)
-            lblTitle.TabIndex = 1
-            lblTitle.Text = "Pembayaran Angsuran Pinjaman"
-            lblTitle.TextAlign = ContentAlignment.MiddleLeft
-            lblTitle.UseMnemonic = False
-            ' 
-            ' AngsuranView
-            ' 
-            AutoScaleDimensions = New SizeF(120F, 120F)
-            AutoScaleMode = AutoScaleMode.Dpi
-            BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(250))
-            Controls.Add(tlpContent)
-            Controls.Add(pnlHeader)
-            Name = "AngsuranView"
-            Padding = New Padding(30)
-            Size = New Size(1312, 872)
-            tlpContent.ResumeLayout(False)
-            cardForm.ResumeLayout(False)
-            pnlScroll.ResumeLayout(False)
-            pnlScroll.PerformLayout()
-            tlpForm.ResumeLayout(False)
-            tlpForm.PerformLayout()
-            pnlInfo.ResumeLayout(False)
-            pnlTotal.ResumeLayout(False)
-            flpFormButtons.ResumeLayout(False)
-            flpFormButtons.PerformLayout()
-            cardRight.ResumeLayout(False)
-            CType(dgvAngsuran, ComponentModel.ISupportInitialize).EndInit()
-            flpFilter.ResumeLayout(False)
-            flpFilter.PerformLayout()
-            pnlHeader.ResumeLayout(False)
-            ResumeLayout(False)
+            Me.tlpContent = New System.Windows.Forms.TableLayoutPanel()
+            Me.cardForm = New System.Windows.Forms.Panel()
+            Me.pnlScroll = New System.Windows.Forms.Panel()
+            Me.tlpForm = New System.Windows.Forms.TableLayoutPanel()
+            Me.lblPinjaman = New System.Windows.Forms.Label()
+            Me.cmbPinjaman = New System.Windows.Forms.ComboBox()
+            Me.pnlInfo = New System.Windows.Forms.Panel()
+            Me.lblDetailAngsuranKe = New System.Windows.Forms.Label()
+            Me.lblDetailAngsuranBln = New System.Windows.Forms.Label()
+            Me.lblDetailSisa = New System.Windows.Forms.Label()
+            Me.lblDetailPlafon = New System.Windows.Forms.Label()
+            Me.lblNominal = New System.Windows.Forms.Label()
+            Me.lblDenda = New System.Windows.Forms.Label()
+            Me.pnlTotal = New System.Windows.Forms.Panel()
+            Me.lblTotalBayarVal = New System.Windows.Forms.Label()
+            Me.lblTotalTitle = New System.Windows.Forms.Label()
+            Me.flpFormButtons = New System.Windows.Forms.FlowLayoutPanel()
+            Me.btnBayar = New System.Windows.Forms.Button()
+            Me.btnKuitansi = New System.Windows.Forms.Button()
+            Me.numNominalBayar = New System.Windows.Forms.TextBox()
+            Me.cmbMetode = New System.Windows.Forms.ComboBox()
+            Me.lblMetode = New System.Windows.Forms.Label()
+            Me.numDenda = New System.Windows.Forms.TextBox()
+            Me.lblFormTitle = New System.Windows.Forms.Label()
+            Me.cardRight = New System.Windows.Forms.Panel()
+            Me.dgvAngsuran = New System.Windows.Forms.DataGridView()
+            Me.flpFilter = New System.Windows.Forms.FlowLayoutPanel()
+            Me.lblSearch = New System.Windows.Forms.Label()
+            Me.txtSearch = New System.Windows.Forms.TextBox()
+            Me.lblPeriode = New System.Windows.Forms.Label()
+            Me.dtpTanggalAkhir = New System.Windows.Forms.DateTimePicker()
+            Me.lblSampai = New System.Windows.Forms.Label()
+            Me.dtpTanggalAwal = New System.Windows.Forms.DateTimePicker()
+            Me.btnCetakLaporan = New System.Windows.Forms.Button()
+            Me.pnlHeader = New System.Windows.Forms.Panel()
+            Me.lblSubtitle = New System.Windows.Forms.Label()
+            Me.lblTitle = New System.Windows.Forms.Label()
+            Me.tlpContent.SuspendLayout()
+            Me.cardForm.SuspendLayout()
+            Me.pnlScroll.SuspendLayout()
+            Me.tlpForm.SuspendLayout()
+            Me.pnlInfo.SuspendLayout()
+            Me.pnlTotal.SuspendLayout()
+            Me.flpFormButtons.SuspendLayout()
+            Me.cardRight.SuspendLayout()
+            CType(Me.dgvAngsuran, System.ComponentModel.ISupportInitialize).BeginInit()
+            Me.flpFilter.SuspendLayout()
+            Me.pnlHeader.SuspendLayout()
+            Me.SuspendLayout()
+            '
+            'tlpContent
+            '
+            Me.tlpContent.ColumnCount = 2
+            Me.tlpContent.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 540.0!))
+            Me.tlpContent.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+            Me.tlpContent.Controls.Add(Me.cardForm, 0, 0)
+            Me.tlpContent.Controls.Add(Me.cardRight, 1, 0)
+            Me.tlpContent.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.tlpContent.Location = New System.Drawing.Point(36, 144)
+            Me.tlpContent.Margin = New System.Windows.Forms.Padding(4)
+            Me.tlpContent.Name = "tlpContent"
+            Me.tlpContent.Padding = New System.Windows.Forms.Padding(0, 14, 0, 0)
+            Me.tlpContent.RowCount = 1
+            Me.tlpContent.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+            Me.tlpContent.Size = New System.Drawing.Size(1502, 866)
+            Me.tlpContent.TabIndex = 0
+            '
+            'cardForm
+            '
+            Me.cardForm.BackColor = System.Drawing.Color.White
+            Me.cardForm.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+            Me.cardForm.Controls.Add(Me.pnlScroll)
+            Me.cardForm.Controls.Add(Me.lblFormTitle)
+            Me.cardForm.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.cardForm.Location = New System.Drawing.Point(0, 14)
+            Me.cardForm.Margin = New System.Windows.Forms.Padding(0, 0, 14, 0)
+            Me.cardForm.Name = "cardForm"
+            Me.cardForm.Padding = New System.Windows.Forms.Padding(30)
+            Me.cardForm.Size = New System.Drawing.Size(526, 852)
+            Me.cardForm.TabIndex = 0
+            '
+            'pnlScroll
+            '
+            Me.pnlScroll.AutoScroll = True
+            Me.pnlScroll.Controls.Add(Me.tlpForm)
+            Me.pnlScroll.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.pnlScroll.Location = New System.Drawing.Point(30, 76)
+            Me.pnlScroll.Margin = New System.Windows.Forms.Padding(4)
+            Me.pnlScroll.Name = "pnlScroll"
+            Me.pnlScroll.Size = New System.Drawing.Size(464, 744)
+            Me.pnlScroll.TabIndex = 0
+            '
+            'tlpForm
+            '
+            Me.tlpForm.AutoSize = True
+            Me.tlpForm.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+            Me.tlpForm.ColumnCount = 1
+            Me.tlpForm.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+            Me.tlpForm.Controls.Add(Me.lblPinjaman, 0, 0)
+            Me.tlpForm.Controls.Add(Me.cmbPinjaman, 0, 1)
+            Me.tlpForm.Controls.Add(Me.pnlInfo, 0, 2)
+            Me.tlpForm.Controls.Add(Me.lblNominal, 0, 3)
+            Me.tlpForm.Controls.Add(Me.lblDenda, 0, 7)
+            Me.tlpForm.Controls.Add(Me.pnlTotal, 0, 12)
+            Me.tlpForm.Controls.Add(Me.flpFormButtons, 0, 13)
+            Me.tlpForm.Controls.Add(Me.numNominalBayar, 0, 5)
+            Me.tlpForm.Controls.Add(Me.cmbMetode, 0, 11)
+            Me.tlpForm.Controls.Add(Me.lblMetode, 0, 10)
+            Me.tlpForm.Controls.Add(Me.numDenda, 0, 9)
+            Me.tlpForm.Dock = System.Windows.Forms.DockStyle.Top
+            Me.tlpForm.Location = New System.Drawing.Point(0, 0)
+            Me.tlpForm.Margin = New System.Windows.Forms.Padding(4)
+            Me.tlpForm.Name = "tlpForm"
+            Me.tlpForm.RowCount = 14
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.RowStyles.Add(New System.Windows.Forms.RowStyle())
+            Me.tlpForm.Size = New System.Drawing.Size(438, 778)
+            Me.tlpForm.TabIndex = 0
+            '
+            'lblPinjaman
+            '
+            Me.lblPinjaman.AutoSize = True
+            Me.lblPinjaman.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblPinjaman.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblPinjaman.Location = New System.Drawing.Point(0, 18)
+            Me.lblPinjaman.Margin = New System.Windows.Forms.Padding(0, 18, 0, 4)
+            Me.lblPinjaman.Name = "lblPinjaman"
+            Me.lblPinjaman.Size = New System.Drawing.Size(272, 25)
+            Me.lblPinjaman.TabIndex = 0
+            Me.lblPinjaman.Text = "Pilih Fasilitas Pinjaman Aktif *"
+            Me.lblPinjaman.UseMnemonic = False
+            '
+            'cmbPinjaman
+            '
+            Me.cmbPinjaman.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.cmbPinjaman.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+            Me.cmbPinjaman.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.cmbPinjaman.FormattingEnabled = True
+            Me.cmbPinjaman.Location = New System.Drawing.Point(0, 47)
+            Me.cmbPinjaman.Margin = New System.Windows.Forms.Padding(0)
+            Me.cmbPinjaman.Name = "cmbPinjaman"
+            Me.cmbPinjaman.Size = New System.Drawing.Size(438, 33)
+            Me.cmbPinjaman.TabIndex = 1
+            '
+            'pnlInfo
+            '
+            Me.pnlInfo.BackColor = System.Drawing.Color.FromArgb(CType(CType(248, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(252, Byte), Integer))
+            Me.pnlInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+            Me.pnlInfo.Controls.Add(Me.lblDetailAngsuranKe)
+            Me.pnlInfo.Controls.Add(Me.lblDetailAngsuranBln)
+            Me.pnlInfo.Controls.Add(Me.lblDetailSisa)
+            Me.pnlInfo.Controls.Add(Me.lblDetailPlafon)
+            Me.pnlInfo.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.pnlInfo.Location = New System.Drawing.Point(0, 102)
+            Me.pnlInfo.Margin = New System.Windows.Forms.Padding(0, 22, 0, 0)
+            Me.pnlInfo.MinimumSize = New System.Drawing.Size(2, 180)
+            Me.pnlInfo.Name = "pnlInfo"
+            Me.pnlInfo.Padding = New System.Windows.Forms.Padding(14)
+            Me.pnlInfo.Size = New System.Drawing.Size(438, 180)
+            Me.pnlInfo.TabIndex = 2
+            '
+            'lblDetailAngsuranKe
+            '
+            Me.lblDetailAngsuranKe.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblDetailAngsuranKe.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblDetailAngsuranKe.ForeColor = System.Drawing.Color.FromArgb(CType(CType(16, Byte), Integer), CType(CType(185, Byte), Integer), CType(CType(129, Byte), Integer))
+            Me.lblDetailAngsuranKe.Location = New System.Drawing.Point(14, 122)
+            Me.lblDetailAngsuranKe.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblDetailAngsuranKe.Name = "lblDetailAngsuranKe"
+            Me.lblDetailAngsuranKe.Size = New System.Drawing.Size(408, 36)
+            Me.lblDetailAngsuranKe.TabIndex = 0
+            Me.lblDetailAngsuranKe.Text = "Rencana Angsuran Ke: -"
+            Me.lblDetailAngsuranKe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblDetailAngsuranKe.UseMnemonic = False
+            '
+            'lblDetailAngsuranBln
+            '
+            Me.lblDetailAngsuranBln.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblDetailAngsuranBln.Font = New System.Drawing.Font("Segoe UI", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblDetailAngsuranBln.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblDetailAngsuranBln.Location = New System.Drawing.Point(14, 86)
+            Me.lblDetailAngsuranBln.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblDetailAngsuranBln.Name = "lblDetailAngsuranBln"
+            Me.lblDetailAngsuranBln.Size = New System.Drawing.Size(408, 36)
+            Me.lblDetailAngsuranBln.TabIndex = 1
+            Me.lblDetailAngsuranBln.Text = "Angsuran / Bln: Rp 0"
+            Me.lblDetailAngsuranBln.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblDetailAngsuranBln.UseMnemonic = False
+            '
+            'lblDetailSisa
+            '
+            Me.lblDetailSisa.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblDetailSisa.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblDetailSisa.ForeColor = System.Drawing.Color.FromArgb(CType(CType(183, Byte), Integer), CType(CType(28, Byte), Integer), CType(CType(28, Byte), Integer))
+            Me.lblDetailSisa.Location = New System.Drawing.Point(14, 50)
+            Me.lblDetailSisa.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblDetailSisa.Name = "lblDetailSisa"
+            Me.lblDetailSisa.Size = New System.Drawing.Size(408, 36)
+            Me.lblDetailSisa.TabIndex = 2
+            Me.lblDetailSisa.Text = "Sisa Piutang: Rp 0"
+            Me.lblDetailSisa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblDetailSisa.UseMnemonic = False
+            '
+            'lblDetailPlafon
+            '
+            Me.lblDetailPlafon.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblDetailPlafon.Font = New System.Drawing.Font("Segoe UI", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblDetailPlafon.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblDetailPlafon.Location = New System.Drawing.Point(14, 14)
+            Me.lblDetailPlafon.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblDetailPlafon.Name = "lblDetailPlafon"
+            Me.lblDetailPlafon.Size = New System.Drawing.Size(408, 36)
+            Me.lblDetailPlafon.TabIndex = 3
+            Me.lblDetailPlafon.Text = "Total Pinjaman: Rp 0"
+            Me.lblDetailPlafon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblDetailPlafon.UseMnemonic = False
+            '
+            'lblNominal
+            '
+            Me.lblNominal.AutoSize = True
+            Me.lblNominal.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblNominal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblNominal.Location = New System.Drawing.Point(0, 300)
+            Me.lblNominal.Margin = New System.Windows.Forms.Padding(0, 18, 0, 4)
+            Me.lblNominal.Name = "lblNominal"
+            Me.lblNominal.Size = New System.Drawing.Size(237, 25)
+            Me.lblNominal.TabIndex = 3
+            Me.lblNominal.Text = "Nominal Angsuran (Rp) *"
+            Me.lblNominal.UseMnemonic = False
+            '
+            'lblDenda
+            '
+            Me.lblDenda.AutoSize = True
+            Me.lblDenda.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblDenda.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblDenda.Location = New System.Drawing.Point(0, 387)
+            Me.lblDenda.Margin = New System.Windows.Forms.Padding(0, 18, 0, 4)
+            Me.lblDenda.Name = "lblDenda"
+            Me.lblDenda.Size = New System.Drawing.Size(261, 25)
+            Me.lblDenda.TabIndex = 5
+            Me.lblDenda.Text = "Denda / Keterlambatan (Rp)"
+            Me.lblDenda.UseMnemonic = False
+            '
+            'pnlTotal
+            '
+            Me.pnlTotal.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(235, Byte), Integer), CType(CType(238, Byte), Integer))
+            Me.pnlTotal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+            Me.pnlTotal.Controls.Add(Me.lblTotalBayarVal)
+            Me.pnlTotal.Controls.Add(Me.lblTotalTitle)
+            Me.pnlTotal.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.pnlTotal.Location = New System.Drawing.Point(0, 538)
+            Me.pnlTotal.Margin = New System.Windows.Forms.Padding(0, 22, 0, 0)
+            Me.pnlTotal.MinimumSize = New System.Drawing.Size(2, 100)
+            Me.pnlTotal.Name = "pnlTotal"
+            Me.pnlTotal.Padding = New System.Windows.Forms.Padding(14, 10, 14, 6)
+            Me.pnlTotal.Size = New System.Drawing.Size(438, 100)
+            Me.pnlTotal.TabIndex = 9
+            '
+            'lblTotalBayarVal
+            '
+            Me.lblTotalBayarVal.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.lblTotalBayarVal.Font = New System.Drawing.Font("Segoe UI", 13.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblTotalBayarVal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(183, Byte), Integer), CType(CType(28, Byte), Integer), CType(CType(28, Byte), Integer))
+            Me.lblTotalBayarVal.Location = New System.Drawing.Point(14, 40)
+            Me.lblTotalBayarVal.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblTotalBayarVal.Name = "lblTotalBayarVal"
+            Me.lblTotalBayarVal.Size = New System.Drawing.Size(408, 52)
+            Me.lblTotalBayarVal.TabIndex = 0
+            Me.lblTotalBayarVal.Text = "Rp 0"
+            Me.lblTotalBayarVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblTotalBayarVal.UseMnemonic = False
+            '
+            'lblTotalTitle
+            '
+            Me.lblTotalTitle.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblTotalTitle.Font = New System.Drawing.Font("Segoe UI", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblTotalTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(116, Byte), Integer), CType(CType(139, Byte), Integer))
+            Me.lblTotalTitle.Location = New System.Drawing.Point(14, 10)
+            Me.lblTotalTitle.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblTotalTitle.Name = "lblTotalTitle"
+            Me.lblTotalTitle.Size = New System.Drawing.Size(408, 30)
+            Me.lblTotalTitle.TabIndex = 1
+            Me.lblTotalTitle.Text = "TOTAL BAYAR:"
+            Me.lblTotalTitle.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+            Me.lblTotalTitle.UseMnemonic = False
+            '
+            'flpFormButtons
+            '
+            Me.flpFormButtons.AutoSize = True
+            Me.flpFormButtons.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+            Me.flpFormButtons.Controls.Add(Me.btnBayar)
+            Me.flpFormButtons.Controls.Add(Me.btnKuitansi)
+            Me.flpFormButtons.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.flpFormButtons.Location = New System.Drawing.Point(0, 662)
+            Me.flpFormButtons.Margin = New System.Windows.Forms.Padding(0, 24, 0, 0)
+            Me.flpFormButtons.Name = "flpFormButtons"
+            Me.flpFormButtons.Size = New System.Drawing.Size(438, 116)
+            Me.flpFormButtons.TabIndex = 10
+            '
+            'btnBayar
+            '
+            Me.btnBayar.AutoSize = True
+            Me.btnBayar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+            Me.btnBayar.BackColor = System.Drawing.Color.FromArgb(CType(CType(183, Byte), Integer), CType(CType(28, Byte), Integer), CType(CType(28, Byte), Integer))
+            Me.btnBayar.Cursor = System.Windows.Forms.Cursors.Hand
+            Me.btnBayar.FlatAppearance.BorderSize = 0
+            Me.btnBayar.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+            Me.btnBayar.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.btnBayar.ForeColor = System.Drawing.Color.White
+            Me.btnBayar.Location = New System.Drawing.Point(0, 0)
+            Me.btnBayar.Margin = New System.Windows.Forms.Padding(0, 0, 14, 0)
+            Me.btnBayar.MinimumSize = New System.Drawing.Size(0, 58)
+            Me.btnBayar.Name = "btnBayar"
+            Me.btnBayar.Padding = New System.Windows.Forms.Padding(18, 10, 18, 10)
+            Me.btnBayar.Size = New System.Drawing.Size(258, 58)
+            Me.btnBayar.TabIndex = 0
+            Me.btnBayar.Text = "💳 Proses Pembayaran"
+            Me.btnBayar.UseVisualStyleBackColor = False
+            '
+            'btnKuitansi
+            '
+            Me.btnKuitansi.AutoSize = True
+            Me.btnKuitansi.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
+            Me.btnKuitansi.BackColor = System.Drawing.Color.White
+            Me.btnKuitansi.Cursor = System.Windows.Forms.Cursors.Hand
+            Me.btnKuitansi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(183, Byte), Integer), CType(CType(28, Byte), Integer), CType(CType(28, Byte), Integer))
+            Me.btnKuitansi.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+            Me.btnKuitansi.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.btnKuitansi.ForeColor = System.Drawing.Color.FromArgb(CType(CType(183, Byte), Integer), CType(CType(28, Byte), Integer), CType(CType(28, Byte), Integer))
+            Me.btnKuitansi.Location = New System.Drawing.Point(0, 58)
+            Me.btnKuitansi.Margin = New System.Windows.Forms.Padding(0, 0, 14, 0)
+            Me.btnKuitansi.MinimumSize = New System.Drawing.Size(0, 58)
+            Me.btnKuitansi.Name = "btnKuitansi"
+            Me.btnKuitansi.Padding = New System.Windows.Forms.Padding(18, 10, 18, 10)
+            Me.btnKuitansi.Size = New System.Drawing.Size(213, 58)
+            Me.btnKuitansi.TabIndex = 1
+            Me.btnKuitansi.Text = "🖨️ Cetak Kuitansi"
+            Me.btnKuitansi.UseVisualStyleBackColor = False
+            '
+            'numNominalBayar
+            '
+            Me.numNominalBayar.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.numNominalBayar.Location = New System.Drawing.Point(2, 331)
+            Me.numNominalBayar.Margin = New System.Windows.Forms.Padding(2)
+            Me.numNominalBayar.Name = "numNominalBayar"
+            Me.numNominalBayar.Size = New System.Drawing.Size(434, 26)
+            Me.numNominalBayar.TabIndex = 11
+            '
+            'cmbMetode
+            '
+            Me.cmbMetode.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.cmbMetode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+            Me.cmbMetode.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.cmbMetode.FormattingEnabled = True
+            Me.cmbMetode.Items.AddRange(New Object() {"Tunai (Kasir)", "Transfer Bank Mandiri", "Transfer Bank BCA", "Transfer Bank BRI", "Potong Saldo Sukarela"})
+            Me.cmbMetode.Location = New System.Drawing.Point(0, 483)
+            Me.cmbMetode.Margin = New System.Windows.Forms.Padding(0)
+            Me.cmbMetode.Name = "cmbMetode"
+            Me.cmbMetode.Size = New System.Drawing.Size(438, 33)
+            Me.cmbMetode.TabIndex = 8
+            '
+            'lblMetode
+            '
+            Me.lblMetode.AutoSize = True
+            Me.lblMetode.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblMetode.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblMetode.Location = New System.Drawing.Point(0, 454)
+            Me.lblMetode.Margin = New System.Windows.Forms.Padding(0, 18, 0, 4)
+            Me.lblMetode.Name = "lblMetode"
+            Me.lblMetode.Size = New System.Drawing.Size(196, 25)
+            Me.lblMetode.TabIndex = 7
+            Me.lblMetode.Text = "Metode Pembayaran"
+            Me.lblMetode.UseMnemonic = False
+            '
+            'numDenda
+            '
+            Me.numDenda.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.numDenda.Location = New System.Drawing.Point(2, 418)
+            Me.numDenda.Margin = New System.Windows.Forms.Padding(2)
+            Me.numDenda.Name = "numDenda"
+            Me.numDenda.Size = New System.Drawing.Size(434, 26)
+            Me.numDenda.TabIndex = 12
+            '
+            'lblFormTitle
+            '
+            Me.lblFormTitle.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblFormTitle.Font = New System.Drawing.Font("Segoe UI", 10.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(183, Byte), Integer), CType(CType(28, Byte), Integer), CType(CType(28, Byte), Integer))
+            Me.lblFormTitle.Location = New System.Drawing.Point(30, 30)
+            Me.lblFormTitle.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblFormTitle.Name = "lblFormTitle"
+            Me.lblFormTitle.Size = New System.Drawing.Size(464, 46)
+            Me.lblFormTitle.TabIndex = 1
+            Me.lblFormTitle.Text = "Form Kasir Angsuran"
+            Me.lblFormTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblFormTitle.UseMnemonic = False
+            '
+            'cardRight
+            '
+            Me.cardRight.BackColor = System.Drawing.Color.White
+            Me.cardRight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+            Me.cardRight.Controls.Add(Me.dgvAngsuran)
+            Me.cardRight.Controls.Add(Me.flpFilter)
+            Me.cardRight.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.cardRight.Location = New System.Drawing.Point(554, 14)
+            Me.cardRight.Margin = New System.Windows.Forms.Padding(14, 0, 0, 0)
+            Me.cardRight.Name = "cardRight"
+            Me.cardRight.Padding = New System.Windows.Forms.Padding(24)
+            Me.cardRight.Size = New System.Drawing.Size(948, 852)
+            Me.cardRight.TabIndex = 1
+            '
+            'dgvAngsuran
+            '
+            Me.dgvAngsuran.AllowUserToAddRows = False
+            Me.dgvAngsuran.AllowUserToDeleteRows = False
+            Me.dgvAngsuran.BackgroundColor = System.Drawing.Color.White
+            Me.dgvAngsuran.BorderStyle = System.Windows.Forms.BorderStyle.None
+            Me.dgvAngsuran.ColumnHeadersHeight = 34
+            Me.dgvAngsuran.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.dgvAngsuran.Location = New System.Drawing.Point(24, 154)
+            Me.dgvAngsuran.Margin = New System.Windows.Forms.Padding(4)
+            Me.dgvAngsuran.MultiSelect = False
+            Me.dgvAngsuran.Name = "dgvAngsuran"
+            Me.dgvAngsuran.ReadOnly = True
+            Me.dgvAngsuran.RowHeadersVisible = False
+            Me.dgvAngsuran.RowHeadersWidth = 62
+            Me.dgvAngsuran.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+            Me.dgvAngsuran.Size = New System.Drawing.Size(898, 672)
+            Me.dgvAngsuran.TabIndex = 0
+            '
+            'flpFilter
+            '
+            Me.flpFilter.Controls.Add(Me.lblSearch)
+            Me.flpFilter.Controls.Add(Me.txtSearch)
+            Me.flpFilter.Controls.Add(Me.lblPeriode)
+            Me.flpFilter.Controls.Add(Me.dtpTanggalAkhir)
+            Me.flpFilter.Controls.Add(Me.lblSampai)
+            Me.flpFilter.Controls.Add(Me.dtpTanggalAwal)
+            Me.flpFilter.Controls.Add(Me.btnCetakLaporan)
+            Me.flpFilter.Dock = System.Windows.Forms.DockStyle.Top
+            Me.flpFilter.Location = New System.Drawing.Point(24, 24)
+            Me.flpFilter.Margin = New System.Windows.Forms.Padding(4)
+            Me.flpFilter.Name = "flpFilter"
+            Me.flpFilter.Padding = New System.Windows.Forms.Padding(0, 6, 0, 6)
+            Me.flpFilter.Size = New System.Drawing.Size(898, 130)
+            Me.flpFilter.TabIndex = 1
+            '
+            'lblSearch
+            '
+            Me.lblSearch.Anchor = System.Windows.Forms.AnchorStyles.Left
+            Me.lblSearch.AutoSize = True
+            Me.lblSearch.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblSearch.ForeColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(116, Byte), Integer), CType(CType(139, Byte), Integer))
+            Me.lblSearch.Location = New System.Drawing.Point(0, 10)
+            Me.lblSearch.Margin = New System.Windows.Forms.Padding(0, 0, 10, 0)
+            Me.lblSearch.Name = "lblSearch"
+            Me.lblSearch.Size = New System.Drawing.Size(166, 25)
+            Me.lblSearch.TabIndex = 0
+            Me.lblSearch.Text = "🔍 Cari Transaksi:"
+            Me.lblSearch.UseMnemonic = False
+            '
+            'txtSearch
+            '
+            Me.txtSearch.Anchor = System.Windows.Forms.AnchorStyles.Left
+            Me.flpFilter.SetFlowBreak(Me.txtSearch, True)
+            Me.txtSearch.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.txtSearch.Location = New System.Drawing.Point(176, 6)
+            Me.txtSearch.Margin = New System.Windows.Forms.Padding(0)
+            Me.txtSearch.Name = "txtSearch"
+            Me.txtSearch.Size = New System.Drawing.Size(358, 33)
+            Me.txtSearch.TabIndex = 1
+            '
+            'lblPeriode
+            '
+            Me.lblPeriode.AutoSize = True
+            Me.lblPeriode.Location = New System.Drawing.Point(3, 39)
+            Me.lblPeriode.Name = "lblPeriode"
+            Me.lblPeriode.Size = New System.Drawing.Size(104, 20)
+            Me.lblPeriode.TabIndex = 2
+            Me.lblPeriode.Text = "Tanggal Awal"
+            '
+            'dtpTanggalAkhir
+            '
+            Me.dtpTanggalAkhir.Anchor = System.Windows.Forms.AnchorStyles.Left
+            Me.dtpTanggalAkhir.CustomFormat = "dd/MM/yyyy"
+            Me.dtpTanggalAkhir.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+            Me.dtpTanggalAkhir.Location = New System.Drawing.Point(113, 50)
+            Me.dtpTanggalAkhir.Name = "dtpTanggalAkhir"
+            Me.dtpTanggalAkhir.Size = New System.Drawing.Size(150, 26)
+            Me.dtpTanggalAkhir.TabIndex = 5
+            '
+            'lblSampai
+            '
+            Me.lblSampai.AutoSize = True
+            Me.lblSampai.Location = New System.Drawing.Point(269, 39)
+            Me.lblSampai.Name = "lblSampai"
+            Me.lblSampai.Size = New System.Drawing.Size(106, 20)
+            Me.lblSampai.TabIndex = 4
+            Me.lblSampai.Text = "Tanggal Akhir"
+            '
+            'dtpTanggalAwal
+            '
+            Me.dtpTanggalAwal.Anchor = System.Windows.Forms.AnchorStyles.Left
+            Me.dtpTanggalAwal.CustomFormat = "dd/MM/yyyy"
+            Me.dtpTanggalAwal.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+            Me.dtpTanggalAwal.Location = New System.Drawing.Point(381, 50)
+            Me.dtpTanggalAwal.Name = "dtpTanggalAwal"
+            Me.dtpTanggalAwal.Size = New System.Drawing.Size(150, 26)
+            Me.dtpTanggalAwal.TabIndex = 3
+            '
+            'btnCetakLaporan
+            '
+            Me.btnCetakLaporan.Anchor = System.Windows.Forms.AnchorStyles.Left
+            Me.btnCetakLaporan.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+            Me.btnCetakLaporan.Location = New System.Drawing.Point(537, 42)
+            Me.btnCetakLaporan.Name = "btnCetakLaporan"
+            Me.btnCetakLaporan.Size = New System.Drawing.Size(165, 42)
+            Me.btnCetakLaporan.TabIndex = 6
+            Me.btnCetakLaporan.Text = "Cetak Laporan"
+            Me.btnCetakLaporan.UseVisualStyleBackColor = True
+            '
+            'pnlHeader
+            '
+            Me.pnlHeader.BackColor = System.Drawing.Color.Transparent
+            Me.pnlHeader.Controls.Add(Me.lblSubtitle)
+            Me.pnlHeader.Controls.Add(Me.lblTitle)
+            Me.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top
+            Me.pnlHeader.Location = New System.Drawing.Point(36, 36)
+            Me.pnlHeader.Margin = New System.Windows.Forms.Padding(4)
+            Me.pnlHeader.Name = "pnlHeader"
+            Me.pnlHeader.Size = New System.Drawing.Size(1502, 108)
+            Me.pnlHeader.TabIndex = 1
+            '
+            'lblSubtitle
+            '
+            Me.lblSubtitle.Dock = System.Windows.Forms.DockStyle.Fill
+            Me.lblSubtitle.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(116, Byte), Integer), CType(CType(139, Byte), Integer))
+            Me.lblSubtitle.Location = New System.Drawing.Point(0, 60)
+            Me.lblSubtitle.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblSubtitle.Name = "lblSubtitle"
+            Me.lblSubtitle.Size = New System.Drawing.Size(1502, 48)
+            Me.lblSubtitle.TabIndex = 0
+            Me.lblSubtitle.Text = "Penerimaan cicilan angsuran rutin, pemotongan pokok bunga, dan penerbitan kuitans" &
+    "i lunas."
+            Me.lblSubtitle.UseMnemonic = False
+            '
+            'lblTitle
+            '
+            Me.lblTitle.Dock = System.Windows.Forms.DockStyle.Top
+            Me.lblTitle.Font = New System.Drawing.Font("Segoe UI", 16.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+            Me.lblTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(41, Byte), Integer), CType(CType(59, Byte), Integer))
+            Me.lblTitle.Location = New System.Drawing.Point(0, 0)
+            Me.lblTitle.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+            Me.lblTitle.Name = "lblTitle"
+            Me.lblTitle.Size = New System.Drawing.Size(1502, 60)
+            Me.lblTitle.TabIndex = 1
+            Me.lblTitle.Text = "Pembayaran Angsuran Pinjaman"
+            Me.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+            Me.lblTitle.UseMnemonic = False
+            '
+            'AngsuranView
+            '
+            Me.AutoScaleDimensions = New System.Drawing.SizeF(144.0!, 144.0!)
+            Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi
+            Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(248, Byte), Integer), CType(CType(249, Byte), Integer), CType(CType(250, Byte), Integer))
+            Me.Controls.Add(Me.tlpContent)
+            Me.Controls.Add(Me.pnlHeader)
+            Me.Margin = New System.Windows.Forms.Padding(4)
+            Me.Name = "AngsuranView"
+            Me.Padding = New System.Windows.Forms.Padding(36)
+            Me.Size = New System.Drawing.Size(1574, 1046)
+            Me.tlpContent.ResumeLayout(False)
+            Me.cardForm.ResumeLayout(False)
+            Me.pnlScroll.ResumeLayout(False)
+            Me.pnlScroll.PerformLayout()
+            Me.tlpForm.ResumeLayout(False)
+            Me.tlpForm.PerformLayout()
+            Me.pnlInfo.ResumeLayout(False)
+            Me.pnlTotal.ResumeLayout(False)
+            Me.flpFormButtons.ResumeLayout(False)
+            Me.flpFormButtons.PerformLayout()
+            Me.cardRight.ResumeLayout(False)
+            CType(Me.dgvAngsuran, System.ComponentModel.ISupportInitialize).EndInit()
+            Me.flpFilter.ResumeLayout(False)
+            Me.flpFilter.PerformLayout()
+            Me.pnlHeader.ResumeLayout(False)
+            Me.ResumeLayout(False)
 
         End Sub
 
@@ -581,6 +657,10 @@
         Friend WithEvents lblTitle As System.Windows.Forms.Label
         Friend WithEvents numNominalBayar As TextBox
         Friend WithEvents numDenda As TextBox
-
+        Friend WithEvents lblPeriode As Label
+        Friend WithEvents dtpTanggalAwal As DateTimePicker
+        Friend WithEvents lblSampai As Label
+        Friend WithEvents btnCetakLaporan As Button
+        Friend WithEvents dtpTanggalAkhir As DateTimePicker
     End Class
 End Namespace

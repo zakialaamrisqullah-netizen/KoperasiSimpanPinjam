@@ -196,7 +196,7 @@ Partial Class LoginForm
         txtUsername.Name = "txtUsername"
         txtUsername.Size = New Size(523, 37)
         txtUsername.TabIndex = 0
-        txtUsername.Text = "admin"
+        txtUsername.Text = "admin1"
         ' 
         ' lblPassword
         ' 
@@ -282,7 +282,7 @@ Partial Class LoginForm
         lblDemo.Name = "lblDemo"
         lblDemo.Size = New Size(522, 66)
         lblDemo.TabIndex = 0
-        lblDemo.Text = "💡 Demo Akses: User: admin | Sandi: admin123"
+        lblDemo.Text = "💡 Demo: admin1/admin123 | izzi/teller123 | rafif/manager123"
         lblDemo.TextAlign = ContentAlignment.MiddleCenter
         lblDemo.UseMnemonic = False
         ' 

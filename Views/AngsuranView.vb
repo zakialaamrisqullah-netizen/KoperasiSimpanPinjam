@@ -13,6 +13,10 @@ Namespace Views
 
         Private _ready As Boolean = False
 
+        Private Const MIN_ANGSURAN As Decimal = 50000D
+        Private Const DENDA_PERSEN_PER_HARI As Decimal = 0.005D ' 0,5% per hari dari angsuran/bulan
+        Private Const DENDA_MAKS_PERSEN As Decimal = 0.2D       ' Maksimal 20% dari angsuran/bulan
+
         Public Sub New()
             InitializeComponent()
             ApplyStyles()
@@ -28,7 +32,7 @@ Namespace Views
             Return 0D
         End Function
 
-        Private Sub Nominal_KeyPress(sender As Object, e As KeyPressEventArgs) Handles numNominalBayar.KeyPress, numDenda.KeyPress
+        Private Sub Nominal_KeyPress(sender As Object, e As KeyPressEventArgs) Handles numNominalBayar.KeyPress
             If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) Then e.Handled = True
         End Sub
 
@@ -36,6 +40,12 @@ Namespace Views
             UITheme.ApplyPrimaryButton(btnBayar)
             UITheme.ApplySecondaryButton(btnKuitansi)
             UITheme.ApplyModernGrid(dgvAngsuran)
+
+            ' Kunci kolom denda agar tidak bisa diubah manual oleh admin/petugas
+            numDenda.ReadOnly = True
+            numDenda.TabStop = False
+            numDenda.BackColor = Color.FromArgb(241, 245, 249)
+            numDenda.ForeColor = UITheme.TextSecondary
         End Sub
 
         Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
@@ -71,9 +81,21 @@ Namespace Views
             Dim total = ParseNominal(numNominalBayar.Text) + ParseNominal(numDenda.Text)
             lblTotalBayarVal.Text = UITheme.FormatRupiah(total)
         End Sub
+        Private Function HitungDendaOtomatis(pinj As Pinjaman, angsuranKe As Integer, ByRef hariTerlambat As Integer, ByRef jatuhTempo As DateTime) As Decimal
+            hariTerlambat = 0
+            jatuhTempo = pinj.TanggalPengajuan.Date.AddMonths(angsuranKe)
+            If DateTime.Today <= jatuhTempo Then Return 0D
+
+            hariTerlambat = (DateTime.Today - jatuhTempo).Days
+            Dim dendaHarian = pinj.AngsuranPerBulan * DENDA_PERSEN_PER_HARI * hariTerlambat
+            Dim dendaMaks = pinj.AngsuranPerBulan * DENDA_MAKS_PERSEN
+            Return Math.Round(Math.Min(dendaHarian, dendaMaks), 0)
+        End Function
+
         Private Sub ResetDetail()
             numNominalBayar.Text = "0"
             numDenda.Text = "0"
+            lblDenda.Text = "Denda / Keterlambatan (Otomatis)"
 
             lblDetailPlafon.Text = "Total Pinjaman: Rp 0"
             lblDetailSisa.Text = "Sisa Piutang: Rp 0"
@@ -99,9 +121,22 @@ Namespace Views
             lblDetailAngsuranBln.Text = $"Angsuran / Bln: {UITheme.FormatRupiah(pinj.AngsuranPerBulan)}"
 
             Dim riwayatCount = ds.DaftarAngsuran.Where(Function(a) a.NoPinjaman = pinj.NoPinjaman).Count()
-            lblDetailAngsuranKe.Text = $"Rencana Angsuran Ke: {riwayatCount + 1} dari {pinj.TenorBulan}"
+            Dim angsuranKe = riwayatCount + 1
+            Dim hariTerlambat As Integer = 0
+            Dim jatuhTempo As DateTime = DateTime.Today
+            Dim dendaOtomatis = HitungDendaOtomatis(pinj, angsuranKe, hariTerlambat, jatuhTempo)
 
-            numNominalBayar.Text = Math.Round(Math.Min(pinj.AngsuranPerBulan, pinj.SisaPokok), 0).ToString("0")
+            lblDetailAngsuranKe.Text = $"Rencana Angsuran Ke: {angsuranKe} dari {pinj.TenorBulan} (Jatuh Tempo: {jatuhTempo:dd/MM/yyyy})"
+            numDenda.Text = dendaOtomatis.ToString("0")
+            lblDenda.Text = If(hariTerlambat > 0,
+                               $"Denda Otomatis (Telat {hariTerlambat} hari)",
+                               "Denda Otomatis (Tepat Waktu)")
+
+            numNominalBayar.Text = Math.Round(
+    Math.Min(pinj.AngsuranPerBulan, pinj.SisaPokok),
+    0
+).ToString("0")
+
             UpdateTotalBayar()
         End Sub
 
@@ -154,11 +189,32 @@ Namespace Views
 
             If pinj Is Nothing Then Return
 
+            Dim riwayatCount = ds.DaftarAngsuran.Where(Function(a) a.NoPinjaman = pinj.NoPinjaman).Count()
+            Dim angsuranKe = riwayatCount + 1
+            Dim hariTerlambat As Integer = 0
+            Dim jatuhTempo As DateTime = DateTime.Today
+
             Dim bayar As Decimal = ParseNominal(numNominalBayar.Text)
-            Dim denda As Decimal = ParseNominal(numDenda.Text)
+            ' Hitung ulang denda dari sistem agar tidak bisa dimanipulasi dari UI
+            Dim denda As Decimal = HitungDendaOtomatis(pinj, angsuranKe, hariTerlambat, jatuhTempo)
+            numDenda.Text = denda.ToString("0")
 
             If bayar <= 0D Then
                 MessageBox.Show("Nominal pembayaran harus lebih dari 0.")
+                Return
+            End If
+
+            If pinj.SisaPokok >= MIN_ANGSURAN AndAlso bayar < MIN_ANGSURAN Then
+                MessageBox.Show($"Nominal pembayaran minimal {UITheme.FormatRupiah(MIN_ANGSURAN)}.",
+                                "Peringatan",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning)
+                Return
+            ElseIf pinj.SisaPokok < MIN_ANGSURAN AndAlso bayar < pinj.SisaPokok Then
+                MessageBox.Show($"Sisa piutang kurang dari {UITheme.FormatRupiah(MIN_ANGSURAN)}. Silakan bayar lunas sebesar {UITheme.FormatRupiah(pinj.SisaPokok)}.",
+                                "Peringatan",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning)
                 Return
             End If
 
@@ -169,11 +225,6 @@ Namespace Views
 
             Dim sisaBaru As Decimal =
         Math.Max(0D, pinj.SisaPokok - bayar)
-
-            Dim riwayatCount =
-        ds.DaftarAngsuran.Where(
-            Function(a) a.NoPinjaman = pinj.NoPinjaman
-        ).Count()
 
             Dim newId As Integer =
         If(ds.DaftarAngsuran.Any(),
@@ -257,5 +308,6 @@ Namespace Views
         Private Sub tlpForm_Paint(sender As Object, e As PaintEventArgs) Handles tlpForm.Paint
 
         End Sub
+
     End Class
 End Namespace

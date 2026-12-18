@@ -115,9 +115,9 @@ CREATE TABLE IF NOT EXISTS `angsuran` (
 -- =====================================================================
 
 INSERT IGNORE INTO `users` (`id`, `username`, `password_hash`, `nama_lengkap`, `role`, `is_active`) VALUES
-(1, 'admin',   SHA2('admin123', 256),   'Administrator KSP', 'Administrator', 1),
-(2, 'teller',  SHA2('teller123', 256),  'Teller Koperasi',   'Teller',        1),
-(3, 'manajer', SHA2('manajer123', 256), 'Manajer Kredit',    'Manajer',       1);
+(1, 'admin1', SHA2('admin123', 256),   'Administrator KSP', 'Administrator', 1),
+(2, 'izzi',   SHA2('teller123', 256),  'Teller Koperasi',   'Teller',        1),
+(3, 'rafif',  SHA2('manager123', 256), 'Manajer Kredit',    'Manajer',       1);
 
 INSERT IGNORE INTO `anggota` (`id`, `no_anggota`, `nama`, `nik`, `no_telepon`, `alamat`, `tanggal_bergabung`, `status`) VALUES
 (1, 'ANG-001', 'Ahmad Fauzi',    '3201011203850001', '081234567890', 'Jl. Merdeka No. 45, Jakarta',     '2023-01-15', 'Aktif'),

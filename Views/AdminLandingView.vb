@@ -1,6 +1,6 @@
 ﻿Namespace Views
 
-    ''' <summary>Beranda untuk peran Administrator & Pengurus.</summary>
+    ''' <summary>Beranda untuk peran Administrator dan Pengurus.</summary>
     <System.ComponentModel.DesignerCategory("Code")>
     Public Class AdminLandingView
         Inherits RoleLandingBase

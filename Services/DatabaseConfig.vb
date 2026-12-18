@@ -10,7 +10,7 @@ Namespace Services
                 If Not String.IsNullOrWhiteSpace(envConn) Then
                     Return envConn
                 End If
-                Return "Server=localhost;Port=3306;Database=koperasi_simpan_pinjam;User ID=root;Password=;CharSet=utf8mb4;"
+                Return "Server=localhost;Port=3306;Database=database_koperasi;User ID=root;Password=;CharSet=utf8mb4;"
             End Get
         End Property
 

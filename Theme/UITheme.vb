@@ -52,16 +52,14 @@ Namespace Theme
 
             If String.IsNullOrWhiteSpace(teks) Then Return False
 
-            Dim bersih As String = teks.Trim().
-        Replace("Rp", "", StringComparison.OrdinalIgnoreCase).
-        Replace(" ", "")
+            Dim bersih As String = teks.Trim()
+            If bersih.StartsWith("Rp", StringComparison.OrdinalIgnoreCase) Then
+                bersih = bersih.Substring(2)
+            End If
+            bersih = bersih.Replace(" ", "")
 
-            Return Decimal.TryParse(
-        bersih,
-        Globalization.NumberStyles.Number,
-        New System.Globalization.CultureInfo("id-ID"),
-        nominal
-    )
+            Return Decimal.TryParse(bersih, System.Globalization.NumberStyles.Number,
+                                    System.Globalization.CultureInfo.GetCultureInfo("id-ID"), nominal)
         End Function
 
 

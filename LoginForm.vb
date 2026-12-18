@@ -68,14 +68,13 @@ Public Class LoginForm
 
         Dim dbRole As String = String.Empty
         If DataService.Instance.ValidateLogin(u, p, dbRole) Then
-            Dim selectedRole = If(u.ToLower() = "admin" AndAlso cmbRole.SelectedItem IsNot Nothing, cmbRole.SelectedItem.ToString(), dbRole)
             Me.Hide()
-            Dim mainApp As New MainForm(u, selectedRole)
+            Dim mainApp As New MainForm(u, dbRole)
             AddHandler mainApp.FormClosed, AddressOf MainApp_FormClosed
             mainApp.Show()
         Else
             MessageBox.Show("Username atau kata sandi yang Anda masukkan salah!" & Environment.NewLine &
-                            "Silakan gunakan demo: admin / admin123", "Gagal Masuk", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                            "Demo akun: admin1/admin123, izzi/teller123, rafif/manager123", "Gagal Masuk", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End If
     End Sub
 

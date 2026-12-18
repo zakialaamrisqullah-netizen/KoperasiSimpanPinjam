@@ -165,8 +165,15 @@ Namespace Services
             End If
 
             ' Fallback jika database sedang offline
-            If username.Trim().ToLower() = "admin" AndAlso password = "admin123" Then
+            Dim uLower = username.Trim().ToLower()
+            If uLower = "admin1" AndAlso password = "admin123" Then
                 dbRole = "Administrator"
+                Return True
+            ElseIf uLower = "izzi" AndAlso password = "teller123" Then
+                dbRole = "Teller"
+                Return True
+            ElseIf uLower = "rafif" AndAlso password = "manager123" Then
+                dbRole = "Manajer"
                 Return True
             End If
             Return False
